@@ -195,6 +195,22 @@ select{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--linha
 }
 .atalhos{display:none;font-size:.875rem;color:var(--cinza);margin:10px 0 0}
 @media (hover:hover) and (pointer:fine){.atalhos{display:block}}
+
+.bv{min-height:100vh;background:var(--topo);color:#fff;padding:32px 20px 40px;display:grid;gap:24px;align-content:start}
+.bv-marca{font-weight:800;font-size:1.5rem;margin:0 0 18px;letter-spacing:-.02em}
+.bv h1{font-size:clamp(1.75rem,6vw,2.75rem);line-height:1.08;margin:0 0 18px;color:#fff;letter-spacing:-.02em}
+.bv-lista{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:#e6f5c8;font-size:1rem}
+.bv-lista li{padding-left:26px;position:relative}
+.bv-lista li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--amarelo)}
+.bv-card{background:var(--cartao);color:var(--tinta);border-radius:24px;padding:22px 20px}
+.bv-card h2{margin:0 0 4px;font-size:1.25rem}.bv-card>p{margin:0 0 12px;color:var(--cinza)}
+.bv-card .bmsg2:empty{display:none}
+.bv-ou{display:flex;align-items:center;gap:10px;color:var(--cinza);margin:14px 0}
+.bv-ou::before,.bv-ou::after{content:"";flex:1;height:1px;background:var(--linha)}
+.bv-gratis{width:100%}
+.bv-nota{text-align:center;font-size:.875rem;color:var(--cinza);margin:8px 0 0}
+.bv-aviso{color:#cfe3c4;max-width:70ch}
+@media (min-width:900px){.bv{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;padding:64px max(56px,calc((100vw - 1120px)/2));gap:56px}.bv-aviso{grid-column:1/-1}}
 </style>
 <div id="raiz"><div id="app"></div><div id="sr" class="sr" role="status" aria-live="polite"></div></div>
 <nav class="tabs" id="tabs" aria-label="Navegação principal"></nav>
@@ -498,16 +514,8 @@ function comprar(p){
 }
 function conta(){
  if(!USER){
-  APP.innerHTML=cab('Entrar','Sua conta Finora')+'<div class="folha"><section class="painel"><p>Digite seu e-mail. Enviamos um código de 6 números, sem senha.</p><form id="f-mail"><label for="em">E-mail</label><input id="em" type="email" autocomplete="email" required class="campo"><p class="linha"><button class="btn">Enviar código</button></p></form><form id="f-cod" hidden><label for="cd">Código recebido no e-mail</label><input id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="10" class="campo"><p class="linha"><button class="btn">Entrar</button><button type="button" class="btn sec" id="outro-mail">Usar outro e-mail</button></p></form><p class="bmsg2" id="cmsg" role="status"></p></section><p class="aviso">Ao entrar, você concorda com os Termos de uso e a Política de privacidade.</p></div>';
-  var fm=document.getElementById('f-mail'),fc=document.getElementById('f-cod'),msg=document.getElementById('cmsg'),email='';
-  fm.onsubmit=function(ev){ev.preventDefault();email=document.getElementById('em').value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(email)){msg.textContent='Confira o e-mail.';return}
-   msg.textContent='Enviando…';sb.auth.signInWithOtp({email:email,options:{shouldCreateUser:true}}).then(function(r){
-    if(r.error){msg.textContent=/rate|limit|429/i.test(r.error.message)?'Muitos pedidos seguidos. Espere um minuto e tente de novo.':'Não foi possível enviar o código agora. Tente de novo em instantes.';return}
-    fm.hidden=true;fc.hidden=false;msg.textContent='Código enviado para '+email+'. Confira também a caixa de spam.';document.getElementById('cd').focus()},function(){msg.textContent='Sem conexão.'})};
-  fc.onsubmit=function(ev){ev.preventDefault();var c=document.getElementById('cd').value.replace(/\D/g,'');if(c.length<6){msg.textContent='O código tem 6 números.';return}
-   msg.textContent='Conferindo…';sb.auth.verifyOtp({email:email,token:c,type:'email'}).then(function(r){if(r.error){msg.textContent='Código inválido ou vencido. Peça um novo.';return}aba='inicio';carregar(true)},function(){msg.textContent='Sem conexão.'})};
-  document.getElementById('outro-mail').onclick=function(){fc.hidden=true;fm.hidden=false;msg.textContent=''};
-  return}
+  APP.innerHTML=cab('Entrar','Sua conta Finora')+'<div class="folha"><section class="painel">'+htmlLogin()+'</section><p class="aviso">Ao entrar, você concorda com os Termos de uso e a Política de privacidade.</p></div>';
+  ligaLogin();return}
  var lib=[0,1,2,3,4].filter(function(n){return n===0?COMBO:ACESSO[n]&&!COMBO});
  var h=cab('Sua conta',USER.email)+'<div class="folha"><section class="painel"><h3>Nome no placar</h3><p>Aparece como primeiro nome e inicial do sobrenome (ex.: Ana S.).</p><input id="nm" class="campo" maxlength="60" autocomplete="name" value="'+esc(PERFIL&&PERFIL.nome||'')+'" aria-label="Seu nome"><label class="chk"><input type="checkbox" id="np"'+(!PERFIL||PERFIL.no_placar?' checked':'')+'> Aparecer no placar</label><p class="linha"><button class="btn peq" id="salva-nm">Salvar</button></p></section>'+
  '<section class="painel"><h3>Seu acesso</h3><p>'+(lib.length?lib.map(function(n){return MODN[n]}).join(', '):'Versão grátis: 10 questões e 5 conversas.')+'</p><p class="linha"><button class="btn sec peq" id="atualiza">Atualizar acesso</button>'+(COMBO?'':'<button class="btn am peq" id="ct-tudo">Liberar todos por '+PRECO[0]+'</button>')+'</p></section>'+
@@ -517,7 +525,7 @@ function conta(){
   var v={user_id:USER.id,nome:n,no_placar:document.getElementById('np').checked};sb.from('perfis').upsert(v).then(function(r){if(r.error){toast('Não foi possível salvar.');return}PERFIL=v;toast('Salvo.')})};
  document.getElementById('atualiza').onclick=function(){carregar(true)};
  var ct=document.getElementById('ct-tudo');if(ct)ct.onclick=function(){comprar(0)};
- document.getElementById('sair-conta').onclick=function(){sb.auth.signOut().then(function(){USER=null;aba='inicio';carregar(true)})};
+ document.getElementById('sair-conta').onclick=function(){sb.auth.signOut().then(function(){USER=null;aba='inicio';try{localStorage.removeItem(GRATIS)}catch(e){}carregar(false)})};
  document.getElementById('excluir').onclick=function(){confirma('Excluir sua conta apaga seu nome, seu progresso salvo e sua posição no placar. As compras continuam registradas para fins fiscais. Não dá para desfazer.','Excluir conta',function(){
   sb.rpc('excluir_conta').then(function(r){if(r.error){toast('Não foi possível excluir agora.');return}sb.auth.signOut().then(function(){USER=null;aba='inicio';carregar(true);toast('Conta excluída.')})})})};
 }
@@ -540,6 +548,28 @@ function placar(){
   var n=document.getElementById('pl-nome');if(n)n.onclick=function(){aba='conta';tela()};
  },function(){pl.innerHTML='<p>Sem conexão.</p>'});
 }
+
+var GRATIS='finora-gratis-v1';
+function htmlLogin(){return'<form id="f-mail"><label for="em">Seu e-mail</label><input id="em" type="email" autocomplete="email" required class="campo" placeholder="voce@email.com"><p class="linha"><button class="btn">Receber código de acesso</button></p></form><form id="f-cod" hidden><label for="cd">Código de 6 números enviado ao seu e-mail</label><input id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="10" class="campo"><p class="linha"><button class="btn">Entrar</button><button type="button" class="btn sec" id="outro-mail">Usar outro e-mail</button></p></form><p class="bmsg2" id="cmsg" role="status"></p>'}
+function ligaLogin(){
+ var fm=document.getElementById('f-mail'),fc=document.getElementById('f-cod'),msg=document.getElementById('cmsg'),email='';
+ fm.onsubmit=function(ev){ev.preventDefault();email=document.getElementById('em').value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(email)){msg.textContent='Confira o e-mail.';return}
+  msg.textContent='Enviando…';sb.auth.signInWithOtp({email:email,options:{shouldCreateUser:true}}).then(function(r){
+   if(r.error){msg.textContent=/rate|limit|429/i.test(r.error.message)?'Muitos pedidos seguidos. Espere um minuto e tente de novo.':'Não foi possível enviar o código agora. Tente de novo em instantes.';return}
+   fm.hidden=true;fc.hidden=false;msg.textContent='Código enviado para '+email+'. Confira também a caixa de spam.';document.getElementById('cd').focus()},function(){msg.textContent='Sem conexão.'})};
+ fc.onsubmit=function(ev){ev.preventDefault();var c=document.getElementById('cd').value.replace(/\D/g,'');if(c.length<6){msg.textContent='O código tem 6 números.';return}
+  msg.textContent='Conferindo…';sb.auth.verifyOtp({email:email,token:c,type:'email'}).then(function(r){if(r.error){msg.textContent='Código inválido ou vencido. Peça um novo.';return}aba='inicio';carregar(true)},function(){msg.textContent='Sem conexão.'})};
+ document.getElementById('outro-mail').onclick=function(){fc.hidden=true;fm.hidden=false;msg.textContent=''};
+}
+function boasVindas(){
+ TABS.style.display='none';
+ APP.innerHTML='<div class="bv"><div class="bv-txt"><p class="bv-marca">Finora</p><h1>Treine para a prova CPA atendendo clientes de verdade</h1><ul class="bv-lista"><li>Questões originais no formato da prova, com o porquê de cada alternativa</li><li>Conversas de atendimento: escolha a melhor resposta para o cliente</li><li>Simulado com resultado, revisão de erros e placar</li></ul></div>'+
+ '<div class="bv-card"><h2>Entrar na sua conta</h2><p>Sem senha: enviamos um código para o seu e-mail.</p>'+htmlLogin()+'<div class="bv-ou"><span>ou</span></div><button class="btn am bv-gratis" id="b-gratis">Testar grátis</button><p class="bv-nota">10 questões e 5 conversas, sem cadastro.</p></div>'+
+ '<p class="aviso bv-aviso">Material de treino original. Não reproduz questões da prova, não garante aprovação e não é um produto oficial da ANBIMA. Ao entrar, você concorda com os Termos de uso e a Política de privacidade.</p></div>';
+ ligaLogin();
+ document.getElementById('b-gratis').onclick=function(){try{localStorage.setItem(GRATIS,'1')}catch(e){}aba='inicio';tela()};
+ window.scrollTo(0,0);foco();aviso('Bem-vindo ao Finora');
+}
 function erroCarga(){TABS.style.display='none';APP.innerHTML='<div class="erro-tela"><h2>Não foi possível carregar o Finora</h2><p>Verifique sua conexão e tente de novo.</p><button class="btn" id="de-novo">Tentar de novo</button></div>';document.getElementById('de-novo').onclick=function(){location.reload()}}
 function carregar(manter){
  if(!window.supabase){erroCarga();return}
@@ -558,6 +588,8 @@ function carregar(manter){
   if(USER){(rs[2].data||[]).forEach(function(c){if(c.produto===0){COMBO=true;ACESSO={1:true,2:true,3:true,4:true}}else ACESSO[c.produto]=true});
    PERFIL=rs[3].data||null;
    var srv=rs[4].data&&rs[4].data.dados;if(srv&&typeof srv==='object'){var o=limpa(srv);for(var k in o){if(!(k in hist))hist[k]=o[k]}gravar()}}
+  var gr=false;try{gr=localStorage.getItem(GRATIS)==='1'}catch(e){}
+  if(!USER&&!gr&&!manter){boasVindas();return}
   if(!manter)aba='inicio';tela();
  }).catch(function(){erroCarga()});
 }
