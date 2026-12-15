@@ -338,6 +338,52 @@ details.outras summary{color:var(--accent-text);font-weight:600}
 .folha{padding-top:12px}
 .bolha,.bolha.cli,.bolha.eu,.cliente,.enun{font-family:var(--font)}
 
+
+/* ===== Padrao Apple: azul do sistema como destaque; verde e amarelo da marca so em detalhes ===== */
+:root{--accent-fill:#0071ec;--accent-text:#0062ce;--accent-tint:rgba(0,122,255,.12);
+ --verde-esc:#0062ce;--verde-claro:rgba(0,122,255,.12);--btn:#0071ec;--amarelo-claro:rgba(120,120,128,.12);
+ --ok:#248a3d;--ok-bg:rgba(52,199,89,.14);--erro:#d70015;--erro-bg:rgba(255,59,48,.12)}
+@media (prefers-color-scheme:dark){:root{--accent-fill:#0a6fd9;--accent-text:#3f9eff;--accent-tint:rgba(10,132,255,.2);
+ --verde-esc:#3f9eff;--verde-claro:rgba(10,132,255,.2);--btn:#0a6fd9;--amarelo-claro:rgba(120,120,128,.24);
+ --ok:#30d158;--ok-bg:rgba(48,209,88,.16);--erro:#ff6961;--erro-bg:rgba(255,69,58,.16)}}
+:focus-visible{outline-color:#0a84ff}
+.logo{width:30px;height:30px;vertical-align:-4px;margin-right:10px;border-radius:7px}
+.marca b{display:inline-flex;align-items:center}
+/* botoes: um proeminente (azul), o resto tingido ou simples */
+.btn,.btn.am{background:var(--accent-fill);color:#fff}
+.btn.sec,#sair,.conta-b{background:var(--accent-tint);color:var(--accent-text)}
+.busca button{background:transparent;color:var(--label-2)}
+/* cartoes neutros, sem contornos coloridos */
+.mod.on{box-shadow:none;border:0}
+.mod .mn{background:#1e7a34;color:#fff}
+.mbuy{color:var(--accent-text)}
+.faixa.tudo{background:var(--bg-cell);box-shadow:none}
+.faixa.tudo b{color:var(--accent-text)}
+.selo{background:#fcaf17;color:#1c1c1e}
+.selo.v{background:#1e7a34;color:#fff}
+.dica,.dica.a,.dica.b,.dica.c{background:var(--bg-cell);color:var(--label)}
+.dica small{color:var(--label-2)}
+.dica p{color:var(--label)}
+.barra i,.bar-d i{background:var(--accent-fill)}
+.num.vazia{box-shadow:inset 0 0 0 1.5px var(--separator)}
+.sel.p1{background:rgba(255,149,0,.14);box-shadow:inset 0 0 0 2px #ff9500}
+.conf{background:var(--bg-cell);box-shadow:inset 0 0 0 1px var(--separator)}
+/* Mensagens: recebida cinza, enviada azul */
+.bolha.eu{background:var(--accent-fill);color:#fff}
+.fbk{border-left-color:var(--separator)}
+details.outras summary{color:var(--accent-text)}
+/* Tela de entrada no padrao do sistema */
+.bv{background:var(--bg-grouped);color:var(--label)}
+.bv h1{color:var(--label)}
+.bv-marca{display:flex;align-items:center;color:var(--label)}
+.bv-lista{color:var(--label-2)}
+.bv-lista li::before{content:"✓";background:none;width:auto;height:auto;top:0;color:#1e7a34;font-weight:700}
+@media (prefers-color-scheme:dark){.bv-lista li::before{color:#30d158}}
+.bv-card{box-shadow:none;background:var(--bg-cell)}
+.bv-gratis{background:var(--accent-tint)!important;color:var(--accent-text)!important}
+.bv-aviso{color:var(--label-2)}
+.tabs::before{content:none}
+@media (min-width:900px){.tabs{padding-top:16px}.marca b{display:inline-flex}.marca{justify-content:space-between}}
 </style>
 <div id="raiz"><div id="app"></div><div id="sr" class="sr" role="status" aria-live="polite"></div></div>
 <nav class="tabs" id="tabs" aria-label="Navegação principal"></nav>
@@ -422,7 +468,7 @@ function inicio(){
   if(ult&&ult.tipo==='Conversa')cards.push({k:'ult',h:'<button class="cont" data-c="ult"><span class="ft">'+IC.conv+'</span><span><small>Última conversa</small><strong>'+esc(ult.rotulo)+'</strong><small>Toque para atender de novo</small></span></button>'});
   else cards.push({k:'novo',h:'<button class="cont" data-c="novo"><span class="ft">'+IC.sim+'</span><span><small>'+(t.vistas?'Que tal um simulado?':'Comece por aqui')+'</small><strong>'+(Q.some(function(q){return !q.amostra})?'Simulado de 20 questões':'Simulado grátis de 10 questões')+'</strong><small>'+(t.vistas?'Priorizamos o que você ainda não viu':'Veja onde você está hoje')+'</small></span></button>'})}
  cont=cards.map(function(c){return c.h}).join('');
- APP.innerHTML='<div class="topo-verde"><div class="marca"><b>Finora</b><button class="conta-b" id="b-conta">'+(USER?'Minha conta':'Entrar')+'</button></div><p class="ola">Olá! Vamos treinar para a prova CPA?</p><form class="busca" id="f-b" role="search"><input id="q" type="search" placeholder="Buscar tema (ex.: Pix)" aria-label="Buscar tema"><button aria-label="Buscar">'+IC.busca+'</button></form><p class="bmsg" id="bmsg" role="status"></p></div>'+
+ APP.innerHTML='<div class="topo-verde"><div class="marca"><b><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1e7a34"/><circle cx="32" cy="32" r="16" fill="none" stroke="#fff" stroke-width="6"/><circle cx="32" cy="32" r="6" fill="#fcaf17"/></svg>Finora</b><button class="conta-b" id="b-conta">'+(USER?'Minha conta':'Entrar')+'</button></div><p class="ola">Olá! Vamos treinar para a prova CPA?</p><form class="busca" id="f-b" role="search"><input id="q" type="search" placeholder="Buscar tema (ex.: Pix)" aria-label="Buscar tema"><button aria-label="Buscar">'+IC.busca+'</button></form><p class="bmsg" id="bmsg" role="status"></p></div>'+
  '<div class="folha"><div class="grade3"><button class="blo" id="g-sim"><span class="selo">'+(Q.some(function(q){return !q.amostra})?'20 questões':'10 grátis')+'</span>'+IC.sim+'Simulado<small>como na prova</small></button><button class="blo" id="g-conv"><span class="selo v">Novo</span>'+IC.conv+'Conversas<small>atenda um cliente</small></button><button class="blo" id="g-liv">'+IC.liv+'Treino livre<small>10 questões, explicação no fim</small></button></div>'+
  GLOS+'<h2 class="sec">Módulos da prova</h2><div class="mods" tabindex="0" aria-label="Módulos da prova">'+MODS.map(function(m){return'<button class="mod'+(m.on?' on':' off')+'" data-m="'+m.n+'"><span class="mn">'+m.n+'</span><span class="mt">'+esc(m.t)+'</span><span class="md">'+esc(m.d)+'</span><span class="mp">'+esc(m.p)+' da prova · '+(!m.on?'em preparação':(ACESSO[m.n]?'liberado':'grátis: 10 questões e 5 conversas'))+'</span>'+(m.on&&!ACESSO[m.n]?'<span class="mbuy">Desbloquear por '+PRECO[m.n]+'</span>':'')+'</button>'}).join('')+'</div>'+
  (COMBO?'':'<button class="faixa tudo" id="b-tudo"><b>Liberar todos os módulos</b><span>'+PRECO[0]+' em pagamento único</span>›</button>')+'<div class="duas"><button class="faixa" id="b-prog"><b>Meu progresso</b><span>Ver evolução</span>›</button><button class="faixa" id="p-rev"><b>Revisar erros ('+t.erradas+')</b><span>Refazer</span>›</button></div>'+
@@ -690,7 +736,7 @@ function ligaLogin(){
 }
 function boasVindas(){
  TABS.style.display='none';
- APP.innerHTML='<div class="bv"><div class="bv-txt"><p class="bv-marca">Finora</p><h1>Treine para a prova CPA atendendo clientes de verdade</h1><ul class="bv-lista"><li>Questões originais no formato da prova, com o porquê de cada alternativa</li><li>Conversas de atendimento: escolha a melhor resposta para o cliente</li><li>Simulado com resultado, revisão de erros e placar</li></ul></div>'+
+ APP.innerHTML='<div class="bv"><div class="bv-txt"><p class="bv-marca"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1e7a34"/><circle cx="32" cy="32" r="16" fill="none" stroke="#fff" stroke-width="6"/><circle cx="32" cy="32" r="6" fill="#fcaf17"/></svg>Finora</p><h1>Treine para a prova CPA atendendo clientes de verdade</h1><ul class="bv-lista"><li>Questões originais no formato da prova, com o porquê de cada alternativa</li><li>Conversas de atendimento: escolha a melhor resposta para o cliente</li><li>Simulado com resultado, revisão de erros e placar</li></ul></div>'+
  '<div class="bv-card"><h2>Entrar na sua conta</h2><p>Sem senha: enviamos um código para o seu e-mail.</p>'+htmlLogin()+'<div class="bv-ou"><span>ou</span></div><button class="btn am bv-gratis" id="b-gratis">Testar grátis</button><p class="bv-nota">10 questões e 5 conversas, sem cadastro.</p></div>'+
  '<p class="aviso bv-aviso">Material de treino original. Não reproduz questões da prova, não garante aprovação e não é um produto oficial da ANBIMA. Ao entrar, você concorda com os Termos de uso e a Política de privacidade.</p></div>';
  ligaLogin();
