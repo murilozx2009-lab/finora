@@ -332,7 +332,7 @@ details.outras summary{color:var(--accent-text);font-weight:600}
 @media (min-width:700px){.topo-verde{padding-left:24px;padding-right:24px}}
 @media (min-width:900px){
  .marca{justify-content:flex-end;margin-bottom:0}
- .topo-verde .ola{font-size:2.125rem;line-height:1.2;font-weight:700;color:var(--label);letter-spacing:-.02em;margin:0 0 12px}
+ .home .ola{font-size:2.125rem;line-height:1.2;font-weight:700;color:var(--label);letter-spacing:-.02em;margin:0 0 12px}
  .topo-verde{padding-top:24px}
 }
 .folha{padding-top:12px}
@@ -401,6 +401,98 @@ details.outras summary{color:var(--accent-text)}
 .bv-txt .bv-lista{color:#e6f5c8}
 .bv-txt .bv-lista li::before{color:#fcaf17}
 .bv-txt .logo{box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
+
+/* ===== Impeccable + Taste: um sistema so ===== */
+.ico{width:18px;height:18px;flex:0 0 auto;vertical-align:-3px}
+.chev{width:16px;height:16px;color:var(--label-2);margin-left:auto}
+input[type=checkbox]{accent-color:#1e7a34}
+.campo::placeholder{color:rgba(60,60,67,.76)}
+@media (prefers-color-scheme:dark){.campo::placeholder{color:rgba(235,235,245,.6)}}
+/* cabecalhos */
+.topo-verde h1{margin:0}
+.topo-verde .sub{margin:4px 0 0;color:var(--label-2);font-size:.9375rem}
+.sub{color:var(--label-2)}
+.intro{color:var(--label-2);font-size:.9375rem;margin:0 0 14px}
+.tab-marca{display:none}
+@media (min-width:900px){
+ .tab-marca{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.25rem;letter-spacing:-.02em;color:var(--label);padding:6px 12px 18px}
+ .tab-marca .logo{margin:0;width:28px;height:28px}
+ .home .marca b{display:none}
+ .home .marca{justify-content:flex-end}
+ .tabs{padding-top:20px}
+}
+/* botoes: verde cheio = principal, verde tingido = secundario, amarelo = desbloquear e testar gratis, vermelho = destrutivo */
+.btn.perigo{background:transparent;color:var(--erro);box-shadow:inset 0 0 0 1px currentColor}
+.volta-link{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 4px;margin:0 0 4px -4px;background:none;border:0;color:var(--accent-text);font:600 1.0625rem var(--font)}
+.linha{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+@media (max-width:599px){.linha>.btn{flex:1 1 100%}}
+/* cartoes clicaveis */
+.faixa,.row-conv{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.faixa .fx,.row-conv .fx{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.duas .faixa{flex-direction:row;align-items:center}
+.faixa.tudo{background:var(--bg-cell);box-shadow:inset 0 0 0 1.5px rgba(252,175,23,.75)}
+.faixa.tudo b{color:var(--label)}
+.lista{background:var(--bg-cell);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.row-conv{background:none;border:0;min-height:60px;padding:12px 16px;color:var(--label);position:relative}
+.row-conv+.row-conv::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--separator)}
+.row-conv b{font-weight:600}.row-conv .fx span{color:var(--label-2);font-size:.9375rem}
+@media (hover:hover){.blo,.faixa,.cont,.mod,.row-conv,.alt:not(:disabled),.sel:not(:disabled){transition:transform .15s ease-out,background-color .15s ease-out}
+ .blo:hover,.faixa:hover,.cont:hover,.mod.on:hover{transform:translateY(-1px)}
+ .row-conv:hover{background:var(--fill-2)}}
+/* questao */
+.etqs{margin:0 0 10px}
+.situacao{background:var(--fill-2);color:var(--label);border-radius:14px;padding:14px 16px;margin:0 0 14px;font:400 1.0625rem/1.45 var(--font)}
+.nav-topo span{display:flex;flex-direction:column;font-weight:600;color:var(--label)}
+.nav-topo small{font-weight:400;color:var(--label-2);font-size:.8125rem}
+.nav-b{position:sticky;bottom:0;display:flex;justify-content:space-between;gap:10px;margin:18px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--glass-bg);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-top:.5px solid var(--separator);z-index:5}
+.nav-b .btn{flex:1;max-width:260px}.nav-b span{flex:1}
+@media (min-width:700px){.nav-b{margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px}}
+@media (prefers-reduced-transparency:reduce){.nav-b{background:var(--bg-cell);-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* resultado */
+.nota{font:700 3rem/1.05 var(--font);letter-spacing:-.02em;color:var(--label);margin:0 0 6px}
+.nota.ok{color:var(--ok)}.nota small{font-size:1.0625rem;font-weight:600;color:var(--label-2)}
+.res p{margin:0}
+.sec-p{font-size:1.0625rem!important;margin-top:22px}
+.rq{box-shadow:none!important;padding:14px 16px}
+.rq-t{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.st{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:.875rem;padding:4px 10px;border-radius:999px}
+.st.ok{color:var(--ok);background:var(--ok-bg)}.st.no{color:var(--erro);background:var(--erro-bg)}.st.vz{color:var(--label-2);background:var(--fill-2)}
+.rq-c{color:var(--label-2);margin:8px 0 0;font-size:.9375rem}
+.oferta{box-shadow:inset 0 0 0 1.5px rgba(252,175,23,.75)!important}
+.inclui{list-style:none;margin:8px 0 12px;padding:0;display:grid;gap:8px}
+.inclui li{display:flex;gap:8px;align-items:flex-start;color:var(--label)}
+.inclui .ico{color:#1e7a34;margin-top:2px}
+@media (prefers-color-scheme:dark){.inclui .ico{color:#30d158}}
+/* compra */
+.preco{font:700 2.5rem/1 var(--font);letter-spacing:-.02em;color:var(--label);margin:0 0 6px}
+.preco small{display:block;font-size:.9375rem;font-weight:400;color:var(--label-2);margin-top:6px}
+.compra p{color:var(--label)}.compra p.sub{color:var(--label-2)}
+/* conversas */
+.pergunta{color:var(--label-2);margin:16px 0 8px;font-size:.9375rem}
+.sel{display:block}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:.8125rem;font-weight:700;margin-bottom:4px;width:100%}
+.tag.ok{color:var(--ok)}.tag.me{color:#b25000}.tag.no{color:var(--erro)}
+@media (prefers-color-scheme:dark){.tag.me{color:#ffb340}}
+.fbk{border:0!important;background:var(--fill-2);border-radius:12px;padding:12px 14px;color:var(--label)!important}
+/* progresso */
+.lin-d{display:flex;justify-content:space-between;gap:12px;font-size:.9375rem;padding:6px 0}
+/* entrada */
+.bv-lista li{display:flex;gap:10px;align-items:flex-start;padding-left:0}
+.bv-lista li::before{content:none!important}
+.bv-lista .ico{color:#fcaf17;margin-top:3px}
+.bv-chat{display:grid;gap:8px;margin-top:20px}
+.bv-chat .bolha{max-width:88%;font-size:.9375rem;margin:0}
+.bv-chat .bolha.cli{background:rgba(255,255,255,.14);color:#fff}
+.bv-chat .bolha.eu{background:#fcaf17;color:#1c1c1e;justify-self:end}
+.bv-card h2{margin:0 0 12px}
+.bv-ou span{font-size:.875rem}
+.bv-card form .btn{width:100%}
+.compra p.preco{font:700 2.5rem/1 var(--font);letter-spacing:-.02em;color:var(--label);margin:0 0 6px}
+.compra p.preco small{display:block;font-size:.9375rem;font-weight:400;color:var(--label-2);margin-top:6px}
+.folha>.topo-verde{padding-left:0;padding-right:0;padding-top:4px;background:none}
+.nav-topo{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nav-topo>span{min-width:0;flex:1}.nav-topo>.btn{flex:0 0 auto}
+@media (min-width:900px){.folha:not(.cheia) .painel,.folha:not(.cheia) .rank,.folha>.faixa,.folha>.lista,.folha>.intro{max-width:780px;margin-left:0;margin-right:0}}
 </style>
 <div id="raiz"><div id="app"></div><div id="sr" class="sr" role="status" aria-live="polite"></div></div>
 <nav class="tabs" id="tabs" aria-label="Navegação principal"></nav>
@@ -435,8 +527,8 @@ var EMS=false,lock=0;
 function livre(){var t=Date.now();if(t-lock<450)return false;lock=t;return true}
 function aviso(m){var r=document.getElementById('sr');if(r){r.textContent='';setTimeout(function(){r.textContent=m},30)}}
 function foco(){try{APP.setAttribute('tabindex','-1');APP.focus({preventScroll:true})}catch(e){}}
-function confirma(msg,ok,fn){
- var o=document.createElement('div');o.className='ovl';o.innerHTML='<div class="cx" role="alertdialog" aria-modal="true" aria-label="Confirmação"><p>'+esc(msg)+'</p><div class="linha"><button class="btn sec peq" id="cn">Cancelar</button><button class="btn peq" id="cok">'+esc(ok)+'</button></div></div>';
+function confirma(msg,ok,fn,cancela){
+ var o=document.createElement('div');o.className='ovl';o.innerHTML='<div class="cx" role="alertdialog" aria-modal="true" aria-label="Confirmação"><p>'+esc(msg)+'</p><div class="linha"><button class="btn sec peq" id="cn">'+esc(cancela||'Cancelar')+'</button><button class="btn peq" id="cok">'+esc(ok)+'</button></div></div>';
  var ant=document.activeElement;document.body.appendChild(o);
  function fecha(){o.remove();document.removeEventListener('keydown',kd);if(ant&&ant.focus)ant.focus()}
  function kd(e){if(e.key==='Escape'){fecha()}else if(e.key==='Tab'){var b=[o.querySelector('#cn'),o.querySelector('#cok')];var i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?-1:1)+2)%2].focus()}}
@@ -445,6 +537,8 @@ function confirma(msg,ok,fn){
 function prioriza(pool,n){
  var a=[],b=[],c=[];pool.forEach(function(q){var h=hist[q.id];if(!h)a.push(q);else if(h.u===false)b.push(q);else c.push(q)});
  var r=emb(a).concat(emb(b)).concat(emb(c));return n?r.slice(0,n):r}
+function aspas(t){return String(t==null?'':t).replace(/(^|[\s(:—-])'([^']+)'/g,'$1\u201c$2\u201d')}
+var TOT={q:{},d:{}};function tq(m){return TOT.q[m]||0}function td(m){return TOT.d[m]||0}
 function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
 function emb(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
@@ -453,6 +547,11 @@ var IC={
  sim:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="10" width="36" height="46" rx="6" fill="#80c342"/><rect x="22" y="6" width="20" height="9" rx="4" fill="#1f5a2c"/><path d="M22 28h20M22 36h20M22 44h12" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="46" cy="44" r="10" fill="#fcaf17"/><path d="M46 38v6l4 2" stroke="#1b2a1f" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>',
  conv:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 14a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H22l-9 8v-8h-1a6 6 0 0 1-4-6z" fill="#80c342"/><path d="M26 34h20a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-1v7l-8-7H32a6 6 0 0 1-6-6z" fill="#fcaf17"/><circle cx="18" cy="21" r="2.4" fill="#fff"/><circle cx="26" cy="21" r="2.4" fill="#fff"/><circle cx="34" cy="21" r="2.4" fill="#fff"/></svg>',
  liv:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="#80c342"/><circle cx="32" cy="32" r="16" fill="#fff"/><circle cx="32" cy="32" r="8" fill="#fcaf17"/><path d="M32 32L52 12" stroke="#1f5a2c" stroke-width="4" stroke-linecap="round"/></svg>',
+ chk:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ xis:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>',
+ tra:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg>',
+ chev:'<svg class="ico chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+ volta:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
  busca:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
  t_inicio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>',
  t_treino:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>',
@@ -464,8 +563,8 @@ function totais(){var r=0,e=0;for(var k in hist){if(k.indexOf('conv:')===0||k.ch
 function barra(){
  var it=[['inicio','Início','t_inicio'],['treino','Treinar','t_treino'],['conv','Conversas','t_conv'],['placar','Placar','t_placar'],['prog','Progresso','t_prog']];
  TABS.style.display='flex';
- TABS.innerHTML=it.map(function(x){return'<button data-a="'+x[0]+'"'+(aba===x[0]?' aria-current="page"':'')+'>'+IC[x[2]]+x[1]+'</button>'}).join('');
- Array.prototype.forEach.call(TABS.querySelectorAll('button'),function(b){b.onclick=function(){aba=b.getAttribute('data-a');tela()}});
+ TABS.innerHTML='<div class="tab-marca"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1e7a34"/><circle cx="32" cy="32" r="16" fill="none" stroke="#fff" stroke-width="6"/><circle cx="32" cy="32" r="6" fill="#fcaf17"/></svg>Finora</div>'+it.map(function(x){return'<button data-a="'+x[0]+'"'+(aba===x[0]?' aria-current="page"':'')+'>'+IC[x[2]]+x[1]+'</button>'}).join('');
+ Array.prototype.forEach.call(TABS.querySelectorAll('button[data-a]'),function(b){b.onclick=function(){aba=b.getAttribute('data-a');tela()}});
 }
 function tela(){EMS=false;barra();window.scrollTo(0,0);({inicio:inicio,treino:treino,conv:listaConv,placar:placar,prog:progresso,conta:conta})[aba]();foco();aviso({inicio:'Início',treino:'Treinar',conv:'Conversas',placar:'Placar',prog:'Progresso',conta:'Sua conta'}[aba])}
 var MODS=[
@@ -485,13 +584,13 @@ function inicio(){
   if(ult&&ult.tipo==='Conversa')cards.push({k:'ult',h:'<button class="cont" data-c="ult"><span class="ft">'+IC.conv+'</span><span><small>Última conversa</small><strong>'+esc(ult.rotulo)+'</strong><small>Toque para atender de novo</small></span></button>'});
   else cards.push({k:'novo',h:'<button class="cont" data-c="novo"><span class="ft">'+IC.sim+'</span><span><small>'+(t.vistas?'Que tal um simulado?':'Comece por aqui')+'</small><strong>'+(Q.some(function(q){return !q.amostra})?'Simulado de 20 questões':'Simulado grátis de 10 questões')+'</strong><small>'+(t.vistas?'Priorizamos o que você ainda não viu':'Veja onde você está hoje')+'</small></span></button>'})}
  cont=cards.map(function(c){return c.h}).join('');
- APP.innerHTML='<div class="topo-verde"><div class="marca"><b><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1e7a34"/><circle cx="32" cy="32" r="16" fill="none" stroke="#fff" stroke-width="6"/><circle cx="32" cy="32" r="6" fill="#fcaf17"/></svg>Finora</b><button class="conta-b" id="b-conta">'+(USER?'Minha conta':'Entrar')+'</button></div><p class="ola">Olá! Vamos treinar para a prova CPA?</p><form class="busca" id="f-b" role="search"><input id="q" type="search" placeholder="Buscar tema (ex.: Pix)" aria-label="Buscar tema"><button aria-label="Buscar">'+IC.busca+'</button></form><p class="bmsg" id="bmsg" role="status"></p></div>'+
+ APP.innerHTML='<div class="topo-verde home"><div class="marca"><b><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1e7a34"/><circle cx="32" cy="32" r="16" fill="none" stroke="#fff" stroke-width="6"/><circle cx="32" cy="32" r="6" fill="#fcaf17"/></svg>Finora</b><button class="conta-b" id="b-conta">'+(USER?'Minha conta':'Entrar')+'</button></div><p class="ola">Olá! Vamos treinar para a prova CPA?</p><form class="busca" id="f-b" role="search"><input id="q" type="search" placeholder="Buscar tema (ex.: Pix)" aria-label="Buscar tema"><button aria-label="Buscar">'+IC.busca+'</button></form><p class="bmsg" id="bmsg" role="status"></p></div>'+
  '<div class="folha"><div class="grade3"><button class="blo" id="g-sim"><span class="selo">'+(Q.some(function(q){return !q.amostra})?'20 questões':'10 grátis')+'</span>'+IC.sim+'Simulado<small>como na prova</small></button><button class="blo" id="g-conv"><span class="selo v">Novo</span>'+IC.conv+'Conversas<small>atenda um cliente</small></button><button class="blo" id="g-liv">'+IC.liv+'Treino livre<small>10 questões, explicação no fim</small></button></div>'+
- GLOS+'<h2 class="sec">Módulos da prova</h2><div class="mods" tabindex="0" aria-label="Módulos da prova">'+MODS.map(function(m){return'<button class="mod'+(m.on?' on':' off')+'" data-m="'+m.n+'"><span class="mn">'+m.n+'</span><span class="mt">'+esc(m.t)+'</span><span class="md">'+esc(m.d)+'</span><span class="mp">'+esc(m.p)+' da prova · '+(!m.on?'em preparação':(ACESSO[m.n]?'liberado':'grátis: 10 questões e 5 conversas'))+'</span>'+(m.on&&!ACESSO[m.n]?'<span class="mbuy">Desbloquear por '+PRECO[m.n]+'</span>':'')+'</button>'}).join('')+'</div>'+
- (COMBO?'':'<button class="faixa tudo" id="b-tudo"><b>Liberar todos os módulos</b><span>'+PRECO[0]+' em pagamento único</span>›</button>')+'<div class="duas"><button class="faixa" id="b-prog"><b>Meu progresso</b><span>Ver evolução</span>›</button><button class="faixa" id="p-rev"><b>Revisar erros ('+t.erradas+')</b><span>Refazer</span>›</button></div>'+
+ GLOS+'<h2 class="sec">Módulos da prova</h2><div class="mods" tabindex="0" aria-label="Módulos da prova">'+MODS.map(function(m){return'<button class="mod'+(m.on?' on':' off')+'" data-m="'+m.n+'"><span class="mn">'+m.n+'</span><span class="mt">'+esc(m.t)+'</span><span class="md">'+esc(m.d)+'</span><span class="mp">'+esc(m.p)+' da prova · '+(!m.on?'Em preparação':(ACESSO[m.n]?'Liberado':'Grátis: 10 questões e 5 conversas'))+'</span>'+(m.on&&!ACESSO[m.n]?'<span class="mbuy">Desbloquear por '+PRECO[m.n]+'</span>':'')+'</button>'}).join('')+'</div>'+
+ (COMBO?'':'<button class="faixa tudo" id="b-tudo"><span class="fx"><b>Desbloquear todos os módulos</b><span>'+PRECO[0]+', pagamento único. Módulo 1 agora; 2, 3 e 4 quando forem lançados.</span></span>'+IC.chev+'</button>')+'<div class="duas"><button class="faixa" id="b-prog"><span class="fx"><b>Progresso</b><span>Acertos por dificuldade</span></span>'+IC.chev+'</button><button class="faixa" id="p-rev"><span class="fx"><b>Revisar erros ('+t.erradas+')</b><span>Refazer as que errou</span></span>'+IC.chev+'</button></div>'+
  '<h2 class="sec">Continue de onde parou</h2>'+cont+
  '<h2 class="sec">Dicas para a prova</h2><div class="dicas" tabindex="0" aria-label="Dicas">'+DICAS.map(function(d){return'<div class="dica '+d[2]+'"><small>'+d[0]+'</small><p>'+d[1]+'</p></div>'}).join('')+'</div>'+
- '<p class="aviso">Finora é material de treino original, em validação. Não reproduz questões oficiais, não garante aprovação e não é um produto oficial da ANBIMA. '+Q.length+' questões e '+DG.length+' conversas do Módulo 1. Seu histórico fica só neste navegador.</p></div>';
+ '<p class="aviso">Finora é material de treino original, em validação. Não reproduz questões oficiais, não garante aprovação e não é um produto oficial da ANBIMA. '+(USER?'Seu progresso fica salvo na sua conta.</p>':'Sem conta, seu progresso fica só neste navegador.</p><button class="btn sec peq" id="b-salvar">Entrar para salvar meu progresso</button>')+'</div>';
  document.getElementById('f-b').onsubmit=function(e){e.preventDefault();buscar(document.getElementById('q').value)};
  document.getElementById('g-sim').onclick=novoSim;
  document.getElementById('g-conv').onclick=function(){aba='conv';tela()};
@@ -499,8 +598,9 @@ function inicio(){
  document.getElementById('b-prog').onclick=function(){aba='prog';tela()};
  document.getElementById('p-rev').onclick=revisar;
  document.getElementById('b-conta').onclick=function(){aba='conta';tela()};
+ var bs=document.getElementById('b-salvar');if(bs)bs.onclick=function(){aba='conta';tela()};
  var bt=document.getElementById('b-tudo');if(bt)bt.onclick=function(){comprar(0)};
- Array.prototype.forEach.call(document.querySelectorAll('.mod'),function(b){b.onclick=function(){var mn=+b.getAttribute('data-m');if(b.classList.contains('off')){toast('Módulo '+mn+' em preparação.')}else if(!ACESSO[mn]){comprar(mn)}else{aba='treino';tela()}}});
+ Array.prototype.forEach.call(document.querySelectorAll('.mod'),function(b){b.onclick=function(){var mn=+b.getAttribute('data-m');if(b.classList.contains('off')){toast('O Módulo '+mn+' está em preparação.')}else if(!ACESSO[mn]){comprar(mn)}else{aba='treino';tela()}}});
  Array.prototype.forEach.call(document.querySelectorAll('.cont'),function(b){b.onclick=function(){var c=b.getAttribute('data-c');
   if(c==='simulado'||c==='livre')return retomar(c);
   if(c==='conv')return retomaConv();
@@ -511,10 +611,11 @@ function novoSim(){var pagas=Q.filter(function(q){return !q.amostra});if(!pagas.
 function revisar(){var f=Q.filter(function(q){return hist[q.id]&&hist[q.id].u===false});if(!f.length){toast('Nenhum erro para revisar ainda.');return}comecar(emb(f),'livre','Revisão de erros','liv')}
 function buscar(t0){var t=norm((t0||'').trim()),bm=document.getElementById('bmsg');if(!t){bm.textContent='Digite um tema, como Pix ou FGC.';return}if(t.length<2){bm.textContent='Digite pelo menos 2 letras.';return}var f=Q.filter(function(q){return norm(q.c+' '+q.e+' '+q.x+' '+q.a.A+' '+q.a.B+' '+q.a.C+' '+q.a.D).indexOf(t)>-1});if(!f.length){bm.textContent='Nenhuma questão com "'+t0.trim()+'". Tente outra palavra.';return}comecar(prioriza(f),'livre','Tema: '+t0.trim()+(f.length>10?' ('+f.length+' questões)':''),'liv')}
 function treino(){
- APP.innerHTML='<div class="topo-verde"><p class="ola">Treinar</p><h1>Escolha como treinar</h1></div><div class="folha">'+
- '<section class="painel"><h3>Treino livre</h3><p>10 questões no seu ritmo. Você pode trocar as respostas e as explicações aparecem no resultado, depois de finalizar.</p><div class="linha"><label for="dif">Dificuldade</label><select id="dif"><option>Todas</option><option>Fácil</option><option>Médio</option><option>Difícil</option></select><button class="btn" id="b-livre">Começar</button></div></section>'+
- '<section class="painel"><h3>Simulado de 20 questões</h3><p>Sem explicação durante a prova. No fim, a nota é comparada com a linha de 70%.</p><button class="btn am" id="b-sim">Começar simulado</button></section>'+
- '<section class="painel"><h3>Revisar erros</h3><p>Refaça as questões que você errou e ainda não acertou.</p><button class="btn sec" id="b-rev">Revisar</button></section></div>';
+ var pago=Q.some(function(q){return !q.amostra});
+ APP.innerHTML=cab('Treinar','Escolha como estudar agora')+'<div class="folha">'+
+ '<section class="painel"><h3>'+(pago?'Simulado de 20 questões':'Simulado grátis de 10 questões')+'</h3><p>Como na prova: sem explicação durante. No fim, você vê a nota e o porquê de cada resposta. Para passar na prova são 70%.</p><button class="btn" id="b-sim">Começar simulado</button></section>'+
+ '<section class="painel"><h3>Treino livre</h3><p>10 questões no seu ritmo, filtradas por dificuldade. As explicações aparecem no fim.</p><div class="linha"><label for="dif">Dificuldade</label><select id="dif"><option>Todas</option><option>Fácil</option><option>Médio</option><option>Difícil</option></select><button class="btn" id="b-livre">Começar treino</button></div></section>'+
+ '<section class="painel"><h3>Revisar erros</h3><p>Refaça as questões que você errou e ainda não acertou.</p><button class="btn sec" id="b-rev">Refazer as que errei</button></section></div>';
  document.getElementById('b-livre').onclick=function(){var d=document.getElementById('dif').value;comecar(prioriza(Q.filter(function(q){return d==='Todas'||q.d===d})),'livre','Treino livre','liv')};
  document.getElementById('b-sim').onclick=novoSim;
  document.getElementById('b-rev').onclick=revisar;
@@ -522,12 +623,12 @@ function treino(){
 function progresso(){
  var t=totais(),pc=t.vistas?Math.round(t.certas/t.vistas*100):0,por={};
  Q.forEach(function(q){var h=hist[q.id];if(!h)return;por[q.d]=por[q.d]||{c:0,n:0};por[q.d].n++;if(h.u)por[q.d].c++});
- var h='<div class="topo-verde"><p class="ola">Progresso</p><h1>Sua evolução</h1></div><div class="folha"><div class="stat"><div><b>'+t.vistas+'</b>questões vistas</div><div><b>'+pc+'%</b>de acerto</div><div><b>'+t.erradas+'</b>para revisar</div></div><section class="painel"><h3>Acerto por dificuldade</h3><p>Com base na última resposta de cada questão.</p>';
- ['Fácil','Médio','Difícil'].forEach(function(d){var x=por[d]||{c:0,n:0},p=x.n?Math.round(x.c/x.n*100):0;h+='<div style="display:flex;justify-content:space-between;font-size:14px"><span>'+d+'</span><span>'+(x.n?p+'% ('+x.c+' de '+x.n+')':'ainda sem dados')+'</span></div><div class="bar-d"><i style="width:'+p+'%"></i></div>'});
+ var h=cab('Progresso',USER?'Salvo na sua conta':'Salvo só neste navegador')+'<div class="folha"><div class="stat"><div><b>'+t.vistas+'</b>questões vistas</div><div><b>'+pc+'%</b>de acerto</div><div><b>'+t.erradas+'</b>para revisar</div></div><section class="painel"><h3>Acerto por dificuldade</h3><p>Com base na última resposta de cada questão.</p>';
+ ['Fácil','Médio','Difícil'].forEach(function(d){var x=por[d]||{c:0,n:0},p=x.n?Math.round(x.c/x.n*100):0;h+='<div class="lin-d"><span>'+d+'</span><span>'+(x.n?p+'% ('+x.c+' de '+x.n+')':'Sem dados ainda')+'</span></div><div class="bar-d"><i style="width:'+p+'%"></i></div>'});
  h+='</section>'+((hist._corr||0)>0?'<section class="painel"><h3>Erros corrigidos</h3><p style="margin:0">Você já transformou <b>'+hist._corr+'</b> '+(hist._corr===1?'erro em acerto':'erros em acertos')+'. É assim que a nota sobe.</p></section>':'')+'<section class="painel"><h3>Conversas com clientes</h3>';
- DG.forEach(function(d){var m=hist['conv:'+d.id];h+='<div style="display:flex;justify-content:space-between;font-size:14px;padding:4px 0"><span>'+esc(d.titulo)+'</span><b>'+(m?m.pts+' de '+m.max+' pontos':'ainda não feita')+'</b></div>'});
- h+='</section><section class="painel"><h3>Zerar histórico</h3><p>Apaga suas respostas e pontuações neste navegador.</p><button class="btn sec peq" id="zera">Zerar histórico</button></section></div>';APP.innerHTML=h;
- document.getElementById('zera').onclick=function(){confirma('Apagar todo o seu histórico neste navegador? Não dá para desfazer.','Apagar',function(){hist={};try{localStorage.removeItem(CHAVE)}catch(e){}sincroniza();toast('Histórico apagado.');tela()})};
+ DG.forEach(function(d){var m=hist['conv:'+d.id];h+='<div class="lin-d"><span>'+esc(d.titulo)+'</span><span class="sub">'+(m?m.pts+' de '+m.max+' pontos':'Ainda não feita')+'</span></div>'});
+ h+='</section><section class="painel"><h3>Zerar histórico</h3><p>Apaga suas respostas e pontuações neste navegador.</p><button class="btn perigo peq" id="zera">Zerar histórico</button></section></div>';APP.innerHTML=h;
+ document.getElementById('zera').onclick=function(){confirma('Zerar o histórico apaga suas respostas e pontuações. Não dá para desfazer.','Zerar histórico',function(){hist={};try{localStorage.removeItem(CHAVE)}catch(e){}sincroniza();toast('Histórico apagado.');tela()})};
 }
 function salvarSessao(){if(!ES.fila)return;hist._ses=hist._ses||{};hist._ses[ES.modo]={ids:ES.fila.map(function(q){return q.id}),i:ES.i,rs:ES.resps,modo:ES.modo,rot:ES.rot,ic:ES.ic,pool:ES.pool?ES.pool.map(function(q){return q.id}):undefined};gravar()}
 function comecar(fila,modo,rotulo,ic,forca){
@@ -552,8 +653,8 @@ function retomaConv(){var c=hist._conv,d=c&&DG.filter(function(x){return x.id===
 function sair(conv){
  var b=document.getElementById('sair');if(!b||document.getElementById('conf'))return;
  var d=document.createElement('div');d.className='conf';d.id='conf';d.setAttribute('role','alertdialog');
- d.innerHTML=(conv?'A conversa recomeça do início se você sair agora.':'Seu progresso fica salvo. Você continua de onde parou pela tela inicial.')+'<div class="linha"><button class="btn peq" id="ficar">Continuar aqui</button><button class="btn sec peq" id="saiok">Sair</button></div>';
- b.parentNode.insertAdjacentElement('afterend',d);
+ d.innerHTML='<p>'+(conv?'Se encerrar agora, a conversa recomeça do início na próxima vez.':'Suas respostas ficam salvas. Para continuar depois, toque no cartão da tela inicial.')+'</p><div class="linha"><button class="btn peq" id="ficar">Continuar respondendo</button><button class="btn sec peq" id="saiok">Encerrar</button></div>';
+ b.closest('.nav-topo').insertAdjacentElement('afterend',d);
  document.getElementById('ficar').onclick=function(){d.remove();b.focus()};
  document.getElementById('saiok').onclick=function(){aba='inicio';tela()};
  document.getElementById('ficar').focus();
@@ -562,10 +663,10 @@ function sair(conv){
 function respondidas(){return ES.resps.filter(function(r){return r}).length}
 function mostrar(){
  var q=ES.fila[ES.i],n=ES.fila.length,ult=ES.i===n-1;
- var h='<div class="folha cheia"><div class="nav-topo"><span>Questão '+(ES.i+1)+' de '+n+' · respondidas: '+respondidas()+'</span><button class="btn sec" id="sair" style="padding:8px 16px">Sair</button></div><div class="barra"><i style="width:'+((ES.i+1)/n*100)+'%"></i></div>'+
- '<p><span class="etq">'+esc(q.d)+'</span><span class="etq">'+esc(q.n)+'</span></p><div class="cliente">'+esc(q.c)+'</div><p class="enun">'+esc(q.e)+'</p><div id="alts">';
+ var h='<div class="folha cheia"><div class="nav-topo"><span id="cont">Questão '+(ES.i+1)+' de '+n+'<small>Respondidas: '+respondidas()+'</small></span><button class="btn sec peq" id="sair">Encerrar</button></div><div class="barra" role="progressbar" aria-valuemin="1" aria-valuemax="'+n+'" aria-valuenow="'+(ES.i+1)+'"><i style="width:'+((ES.i+1)/n*100)+'%"></i></div>'+
+ '<p class="etqs"><span class="etq">'+esc(q.d)+'</span><span class="etq">'+esc(q.n)+'</span></p><div class="situacao">'+esc(aspas(q.c))+'</div><p class="enun">'+esc(aspas(q.e))+'</p><div id="alts">';
  'ABCD'.split('').forEach(function(L){h+='<button class="alt" data-l="'+L+'" aria-pressed="false"><b>'+L+'</b><span>'+esc(q.a[L])+'</span></button>'});
- h+='</div><p class="dica-troca" id="dt"></p><p class="atalhos">Atalhos: teclas A a D (ou 1 a 4) para responder, setas para navegar.</p><div id="ret"></div><p class="linha nav-b">'+(ES.i>0?'<button class="btn sec" id="ant">Anterior</button>':'')+'<button class="btn" id="prox">'+(ult?'Conferir respostas':'Próxima')+'</button></p></div>';
+ h+='</div><p class="dica-troca" id="dt"></p><p class="atalhos">Atalhos: teclas A a D (ou 1 a 4) para responder, setas para navegar.</p><div id="ret"></div><div class="nav-b">'+(ES.i>0?'<button class="btn sec" id="ant">Anterior</button>':'<span></span>')+'<button class="btn" id="prox">'+(ult?'Conferir respostas':'Próxima')+'</button></div></div>';
  APP.innerHTML=h;
  document.getElementById('sair').onclick=function(){sair(false)};
  Array.prototype.forEach.call(document.querySelectorAll('.alt'),function(b){b.onclick=function(){marcar(b.getAttribute('data-l'))}});
@@ -583,7 +684,7 @@ document.addEventListener('keydown',function(e){
  else if(e.key==='ArrowRight'){var p=document.getElementById('prox');if(p){p.click();e.preventDefault()}}
  else if(e.key==='ArrowLeft'){var a=document.getElementById('ant');if(a){a.click();e.preventDefault()}}
 });
-function marcar(L){ES.resps[ES.i]=L;atualiza();salvarSessao();var n=document.querySelector('.nav-topo span');if(n)n.textContent='Questão '+(ES.i+1)+' de '+ES.fila.length+' · respondidas: '+respondidas()}
+function marcar(L){ES.resps[ES.i]=L;atualiza();salvarSessao();var n=document.querySelector('#cont small');if(n)n.textContent='Respondidas: '+respondidas()}
 function atualiza(){
  var q=ES.fila[ES.i],L=ES.resps[ES.i],treino=false;
  Array.prototype.forEach.call(document.querySelectorAll('.alt'),function(b){
@@ -594,7 +695,7 @@ function atualiza(){
   else if(treino&&L&&l===L){b.insertAdjacentHTML('beforeend','<span class="mk" aria-hidden="true">✗</span>');b.setAttribute('aria-label',l+') '+q.a[l]+' (sua resposta, incorreta)')}
   else b.removeAttribute('aria-label')});
  var dt=document.getElementById('dt'),r=document.getElementById('ret');
- dt.textContent=L?(treino?'Você pode tocar em outra alternativa para mudar a resposta.':'Pode mudar sua resposta tocando em outra alternativa.'):'';
+ dt.textContent=L?'Para mudar, toque em outra alternativa.':'';
  if(treino&&L){var ok=L===q.r;
   r.innerHTML='<div class="retorno"><strong class="'+(ok?'ok':'no')+'">'+(ok?'Correto.':'Resposta incorreta. A certa é a '+q.r+'.')+'</strong>'+(ok?'':'<p style="margin:8px 0 0"><b>Você marcou '+L+')</b> '+esc(q.a[L])+'<br><span class="pq-erro">'+esc((q.w&&q.w[L])||'')+'</span></p>')+'<p style="margin:8px 0 0">'+esc(q.x)+'</p>'+porque(q,L)+'</div>';
  }else r.innerHTML='';
@@ -605,15 +706,15 @@ function porque(q,esc1){
  return h?'<details class="outras"><summary>Por que as outras estão erradas</summary>'+h+'</details>':''}
 function resumo(){
  var n=ES.fila.length,falta=n-respondidas();
- var h='<div class="folha cheia"><div class="nav-topo"><span>Antes de finalizar</span><button class="btn sec" id="sair" style="padding:8px 16px">Sair</button></div>'+
- '<div class="painel"><h3>'+(falta?('Faltam '+falta+(falta===1?' questão':' questões')+' sem resposta'):'Todas as questões foram respondidas')+'</h3><p>Toque em um número para voltar àquela questão e conferir ou mudar a resposta.</p><div class="grade-n">';
- ES.fila.forEach(function(q,i){var r=ES.resps[i];h+='<button class="num '+(r?'feita':'vazia')+'" data-i="'+i+'" aria-label="Questão '+(i+1)+(r?', respondida '+r:', sem resposta')+'">'+(i+1)+'<small>'+(r||'—')+'</small></button>'});
- h+='</div></div><p class="linha"><button class="btn am" id="fin">Finalizar e ver resultado</button><button class="btn sec" id="volta">Voltar às questões</button></p></div>';
+ var h='<div class="folha cheia"><div class="nav-topo"><span>Conferir respostas</span><button class="btn sec peq" id="sair">Encerrar</button></div>'+
+ '<div class="painel"><h3>'+(falta?(falta===1?'1 questão sem resposta':falta+' questões sem resposta'):'Todas as questões respondidas')+'</h3><p>Toque em um número para rever a questão.</p><div class="grade-n">';
+ ES.fila.forEach(function(q,i){var r=ES.resps[i];h+='<button class="num '+(r?'feita':'vazia')+'" data-i="'+i+'" aria-label="Questão '+(i+1)+(r?', resposta '+r:', sem resposta')+'">'+(i+1)+'<small>'+(r||'—')+'</small></button>'});
+ h+='</div></div><div class="linha"><button class="btn" id="fin">Finalizar e ver resultado</button><button class="btn sec" id="volta">Voltar às questões</button></div></div>';
  APP.innerHTML=h;
  document.getElementById('sair').onclick=function(){sair(false)};
  Array.prototype.forEach.call(document.querySelectorAll('.num'),function(b){b.onclick=function(){ES.i=+b.getAttribute('data-i');mostrar()}});
  document.getElementById('volta').onclick=function(){ES.i=ES.fila.length-1;mostrar()};
- document.getElementById('fin').onclick=function(){if(falta){confirma('Faltam '+falta+' sem resposta.'+(temPago()?' No placar, questão sem resposta conta como erro, porque o gabarito é mostrado.':'')+' Finalizar mesmo assim?','Finalizar',fim)}else fim()};window.scrollTo(0,0);foco();
+ document.getElementById('fin').onclick=function(){if(falta){confirma((falta===1?'1 questão está':falta+' questões estão')+' sem resposta.'+(temPago()?' No placar, elas contam como erro, porque o gabarito é mostrado.':'')+' Finalizar mesmo assim?','Finalizar',fim,'Voltar e responder')}else fim()};window.scrollTo(0,0);foco();
 }
 function fim(){
  if(ES.corrigindo)return;ES.corrigindo=true;
@@ -632,87 +733,93 @@ function fim2(){
   var L=ES.resps[i],ok=L===q.r;
   if(L&&q.r){var antes=hist[q.id];if(ok&&antes&&antes.u===false)hist._corr=(hist._corr||0)+1;hist[q.id]={u:ok}}
   if(ok)ac++;
-  var st=ok?'<span class="st ok">✓ Correta</span>':(L?'<span class="st no">✗ Incorreta</span>':'<span class="st vz">– Sem resposta</span>');
-  lista+='<div class="rq '+(ok?'rok':(L?'rno':'rvz'))+'"><div class="rq-t"><b>Questão '+(i+1)+'</b>'+st+'</div><p class="rq-p" style="margin:6px 0 0">'+esc(q.c)+'</p><p class="rq-e">'+esc(q.e)+'</p>'+
+  var st=ok?'<span class="st ok">'+IC.chk+'Correta</span>':(L?'<span class="st no">'+IC.xis+'Incorreta</span>':'<span class="st vz">'+IC.tra+'Sem resposta</span>');
+  lista+='<div class="rq '+(ok?'rok':(L?'rno':'rvz'))+'"><div class="rq-t"><b>Questão '+(i+1)+'</b>'+st+'</div><p class="rq-c">'+esc(aspas(q.c))+'</p><p class="rq-e">'+esc(aspas(q.e))+'</p>'+
    (L?'<p class="rq-l">Você marcou: <b>'+L+')</b> '+esc(q.a[L])+'</p>':'')+
    (ok?'':'<p class="rq-l">Resposta correta: <b>'+q.r+')</b> '+esc(q.a[q.r])+'</p>'+(L&&q.w&&q.w[L]?'<p class="rq-p">'+esc(q.w[L])+'</p>':''))+
-   '<details class="outras"><summary>Ver explicação</summary><p style="margin:6px 0">'+esc(q.x)+'</p></details></div>';
+   '<details class="outras"><summary>Ver explicação</summary><p>'+esc(q.x)+'</p></details></div>';
  });
  if(hist._ses)delete hist._ses[ES.modo];gravar();EMS=false;
- var pc=Math.round(ac/n*100),passou=pc>=70;
- var h='<div class="folha cheia"><h2 class="sec">Resultado</h2><div class="painel"><div class="nota">'+ac+' de '+n+'</div><p style="margin:0">'+pc+'% de acerto. '+(passou?'Acima da linha de 70% usada na certificação. Continue praticando para manter o ritmo.':'Ainda abaixo da linha de 70%'+(ES.modo==='simulado'?' (faltaram '+(Math.ceil(n*0.7)-ac)+' acertos nesta prova)':'')+'. Isso é normal no começo: revise as explicações abaixo e tente de novo.')+'</p></div>'+(ac<n?'<p class="linha"><button class="btn" id="rev-e">Revisar meus erros</button><button class="btn sec" id="so-e">Mostrar só as erradas</button></p>':'')+
- '<h3 class="sec" style="font-size:1.0625rem">Suas respostas</h3>'+lista+
- '<p class="linha"><button class="btn" id="home">Voltar ao início</button>'+(ES.modo==='livre'?'<button class="btn am" id="mais">Mais 10 questões</button>':'')+'</p></div>';
+ var pc=Math.round(ac/n*100),passou=pc>=70,falt=Math.max(0,Math.ceil(n*0.7)-ac);
+ var msg=passou?'Acima dos 70% exigidos na prova. Continue praticando para manter o ritmo.':'Para passar na prova são 70%: faltaram '+falt+(falt===1?' acerto':' acertos')+'. É normal no começo: veja as explicações abaixo e tente de novo.';
+ var oferta='';
+ if(!ACESSO[1]&&tq(1)>Q.length){oferta='<section class="painel oferta"><h3>Continue no Módulo 1 completo</h3><ul class="inclui"><li>'+IC.chk+'Mais '+(tq(1)-Q.length)+' questões com o porquê de cada alternativa</li><li>'+IC.chk+'Simulado de 20 questões e revisão de erros</li><li>'+IC.chk+'Todas as '+td(1)+' conversas e o placar</li></ul><div class="linha"><button class="btn am" id="of-buy">Desbloquear por '+PRECO[1]+'</button>'+(USER?'':'<button class="btn sec" id="of-salvar">Entrar para salvar meu progresso</button>')+'</div></section>'}
+ var h='<div class="folha cheia"><h2 class="sec">Resultado</h2><div class="painel res"><div class="nota '+(passou?'ok':'')+'">'+ac+' de '+n+'</div><p>'+pc+'% de acerto. '+msg+'</p>'+(ac<n?'<div class="linha"><button class="btn" id="rev-e">Refazer as que errei</button><button class="btn sec" id="so-e">Mostrar só as erradas</button></div>':'')+'</div>'+oferta+
+ '<h3 class="sec sec-p">Suas respostas</h3>'+lista+
+ '<div class="linha"><button class="btn sec" id="home">Voltar ao início</button>'+(ES.modo==='livre'?'<button class="btn" id="mais">Mais 10 questões</button>':'')+'</div></div>';
  APP.innerHTML=h;document.getElementById('home').onclick=function(){aba='inicio';tela()};var mb=document.getElementById('mais');
  if(mb)mb.onclick=function(){var usados={};ES.fila.forEach(function(q){usados[q.id]=1});var rest=(ES.pool||Q).filter(function(q){return !usados[q.id]});if(!rest.length)rest=ES.pool||Q;comecar(prioriza(rest),'livre',ES.rot,ES.ic)};
  var re=document.getElementById('rev-e');if(re)re.onclick=revisar;
+ var ob=document.getElementById('of-buy');if(ob)ob.onclick=function(){comprar(1)};
+ var os=document.getElementById('of-salvar');if(os)os.onclick=function(){aba='conta';tela()};
  var se=document.getElementById('so-e');if(se)se.onclick=function(){var oc=se.getAttribute('data-o')!=='1';se.setAttribute('data-o',oc?'1':'0');se.textContent=oc?'Mostrar todas':'Mostrar só as erradas';Array.prototype.forEach.call(document.querySelectorAll('.rq.rok'),function(e){e.classList.toggle('oculta',oc)})};
  window.scrollTo(0,0);foco();aviso('Resultado: '+ac+' de '+n);
 }
 function listaConv(){
- var h='<div class="topo-verde"><p class="ola">Conversas</p><h1>Atenda o cliente</h1></div><div class="folha"><p style="margin:0 0 14px;font-size:14px;color:var(--cinza)">A cada fala, escolha a melhor resposta. Vale a ordem: entender o cliente antes de ofertar.</p>';
- DG.forEach(function(d,i){var m=hist['conv:'+d.id];h+='<section class="painel"><h3>'+esc(d.titulo)+'</h3><p>'+(m?'Última pontuação: '+m.pts+' de '+m.max:'Ainda não feita')+'</p><button class="btn am" data-i="'+i+'">Atender</button></section>'});
- if(!ACESSO[1])h+='<section class="painel trava"><h3>Mais conversas no Módulo 1 completo</h3><p>Desbloqueie o módulo para ter todas as conversas e as questões do banco.</p><button class="btn" id="cv-buy">Desbloquear por '+PRECO[1]+'</button></section>';
+ var h=cab('Conversas','Escolha a melhor resposta para cada fala do cliente')+'<div class="folha"><p class="intro">Vale a ordem do bom atendimento: entender o cliente antes de oferecer.</p><div class="lista">';
+ DG.forEach(function(d,i){var m=hist['conv:'+d.id];h+='<button class="row-conv" data-i="'+i+'"><span class="fx"><b>'+esc(d.titulo)+'</b><span>'+(m?'Última pontuação: '+m.pts+' de '+m.max:'Ainda não feita')+'</span></span>'+IC.chev+'</button>'});
+ h+='</div>';
+ if(!ACESSO[1]&&td(1)>DG.length)h+='<section class="painel oferta"><h3>No Módulo 1 completo</h3><ul class="inclui"><li>'+IC.chk+'Mais '+(td(1)-DG.length)+(td(1)-DG.length===1?' conversa':' conversas')+' de atendimento</li><li>'+IC.chk+'Mais '+(tq(1)-Q.length)+' questões com explicação</li><li>'+IC.chk+'Simulado de 20 questões e placar</li></ul><button class="btn am" id="cv-buy">Desbloquear por '+PRECO[1]+'</button></section>';
  APP.innerHTML=h+'</div>';var cb=document.getElementById('cv-buy');if(cb)cb.onclick=function(){comprar(1)};
  Array.prototype.forEach.call(document.querySelectorAll('button[data-i]'),function(b){b.onclick=function(){iniciaConv(DG[+b.getAttribute('data-i')])}});
 }
 function iniciaConv(d){CV={d:d,i:0,pts:0,log:[],hist:[d.abertura]};hist._ultimo={tipo:'Conversa',rotulo:d.titulo,ic:'conv',id:d.id};salvaConv();entra();passoConv()}
 function salvaConv(){hist._conv={id:CV.d.id,i:CV.i,pts:CV.pts,log:CV.log,hist:CV.hist};gravar()}
 function passoConv(){
- var d=CV.d,s=d.passos[CV.i],h='<div class="folha cheia"><div class="nav-topo"><span>'+esc(d.titulo)+' · passo '+(CV.i+1)+' de '+d.passos.length+'</span><button class="btn sec" id="sair" style="padding:8px 16px">Sair</button></div><div class="barra"><i style="width:'+((CV.i+1)/d.passos.length*100)+'%"></i></div>';
- CV.hist.forEach(function(m){var eu=m.indexOf('Você: ')===0;h+='<div class="bolha '+(eu?'eu':'cli')+'">'+esc(eu?m.slice(6):m)+'</div>'});
- h+='<p style="font-size:14px;color:var(--cinza);margin:14px 0 8px">Como você responde?</p><div id="ops"></div><div id="rt"></div></div>';
+ var d=CV.d,s=d.passos[CV.i],h='<div class="folha cheia"><div class="nav-topo"><span>'+esc(d.titulo)+' · passo '+(CV.i+1)+' de '+d.passos.length+'</span><button class="btn sec peq" id="sair">Encerrar</button></div><div class="barra"><i style="width:'+((CV.i+1)/d.passos.length*100)+'%"></i></div>';
+ CV.hist.forEach(function(m){var eu=m.indexOf('Você: ')===0;h+='<div class="bolha '+(eu?'eu':'cli')+'">'+esc(aspas(eu?m.slice(6):m))+'</div>'});
+ h+='<p class="pergunta">Como você responde?</p><div id="ops"></div><div id="rt"></div></div>';
  APP.innerHTML=h;document.getElementById('sair').onclick=function(){sair(true)};
  var box=document.getElementById('ops');
- emb(s.o).forEach(function(o){var b=document.createElement('button');b.className='sel';b.textContent=o.t;b.onclick=function(){escolhe(o)};box.appendChild(b)});
+ emb(s.o).forEach(function(o){var b=document.createElement('button');b.className='sel';b.textContent=aspas(o.t);b.dataset.t=o.t;b.onclick=function(){escolhe(o)};box.appendChild(b)});
  window.scrollTo(0,0);foco();aviso('Passo '+(CV.i+1)+' de '+d.passos.length);
 }
 function escolhe(o){
  var d=CV.d,s=d.passos[CV.i],ult=CV.i===d.passos.length-1;
  CV.pts+=o.p;CV.log.push({t:o.t,p:o.p,fb:o.fb,ideal:s.o.filter(function(z){return z.p===2})[0].t});
- Array.prototype.forEach.call(document.querySelectorAll('.sel'),function(b){b.disabled=true;var a=s.o.filter(function(z){return z.t===b.textContent})[0];if(a.p===2)b.classList.add('p2');if(b.textContent===o.t&&a.p<2)b.classList.add('p'+a.p)});
- var rot=o.p===2?'Melhor resposta.':(o.p===1?'Aceitável, mas dava para melhor.':'Não é a melhor opção.');
- document.getElementById('rt').innerHTML='<p class="fbk"><b>'+rot+'</b> '+esc(o.fb)+'</p><div class="bolha cli">'+esc(o.rea)+'</div><p><button class="btn" id="seg">'+(ult?'Ver resultado':'Continuar')+'</button></p>';
+ Array.prototype.forEach.call(document.querySelectorAll('.sel'),function(b){b.disabled=true;var a=s.o.filter(function(z){return z.t===b.dataset.t})[0];var tag='';if(a.p===2){b.classList.add('p2');tag='<span class="tag ok">'+IC.chk+'Melhor resposta</span>'}else if(b.dataset.t===o.t){b.classList.add('p'+a.p);tag=a.p===1?'<span class="tag me">'+IC.tra+'Aceitável</span>':'<span class="tag no">'+IC.xis+'Evite</span>'}if(tag)b.insertAdjacentHTML('afterbegin',tag)});
+ var rot=o.p===2?'Melhor resposta.':(o.p===1?'Aceitável, mas pode melhorar.':'Não é a melhor opção.');
+ document.getElementById('rt').innerHTML='<p class="fbk"><b>'+rot+'</b> '+esc(o.fb)+'</p><div class="bolha cli">'+esc(aspas(o.rea))+'</div><p><button class="btn" id="seg">'+(ult?'Ver resultado':'Continuar')+'</button></p>';
  var seg=document.getElementById('seg');seg.focus();
  seg.onclick=function(){if(!livre())return;if(ult){fimConv();return}CV.hist.push('Você: '+o.t);CV.hist.push(o.rea);CV.i++;var pr=d.passos[CV.i];if(pr.c)CV.hist.push(pr.c);salvaConv();passoConv()};
 }
 function fimConv(){
  var d=CV.d,max=d.passos.length*2;hist['conv:'+d.id]={pts:CV.pts,max:max};delete hist._conv;gravar();EMS=false;
- var h='<div class="folha cheia"><h2 class="sec">Atendimento concluído</h2><div class="painel"><div class="nota">'+CV.pts+' de '+max+'<span style="font-size:1rem;font-weight:600"> pontos</span></div><p style="margin:0">'+(CV.pts>=max*0.7?'Bom atendimento: você respeitou a ordem e as informações estavam corretas.':'Você está no caminho. Veja abaixo onde dava para melhorar e tente de novo: atender bem se aprende com a prática.')+'</p></div>';
+ var h='<div class="folha cheia"><h2 class="sec">Atendimento concluído</h2><div class="painel"><div class="nota">'+CV.pts+' de '+max+'<small> pontos</small></div><p>'+(CV.pts>=max*0.7?'Bom atendimento: você respeitou a ordem e as informações estavam corretas.':'Você está no caminho. Veja abaixo onde dava para melhorar e tente de novo: atender bem se aprende com a prática.')+'</p></div>';
  var rev=CV.log.filter(function(l){return l.p<2});
- if(rev.length){h+='<div class="painel"><h3>Para rever</h3>';rev.forEach(function(l){h+='<div class="erro-item">Você respondeu: <b>'+esc(l.t)+'</b><br>Melhor resposta: '+esc(l.ideal)+'<br><span style="color:var(--cinza)">'+esc(l.fb)+'</span></div>'});h+='</div>'}
- h+='<p class="linha"><button class="btn am" id="outra">Outra conversa</button><button class="btn sec" id="home">Início</button></p></div>';
+ if(rev.length){h+='<div class="painel"><h3>Para rever</h3>';rev.forEach(function(l){h+='<div class="erro-item">Você respondeu: <b>'+esc(aspas(l.t))+'</b><br>Melhor resposta: '+esc(aspas(l.ideal))+'<br><span class="sub">'+esc(l.fb)+'</span></div>'});h+='</div>'}
+ h+='<div class="linha"><button class="btn" id="outra">Atender outro cliente</button><button class="btn sec" id="home">Voltar ao início</button></div></div>';
  APP.innerHTML=h;document.getElementById('outra').onclick=function(){aba='conv';tela()};document.getElementById('home').onclick=function(){aba='inicio';tela()};window.scrollTo(0,0);
 }
 ler();
 
 var MODN={0:'Todos os módulos',1:'Módulo 1',2:'Módulo 2',3:'Módulo 3',4:'Módulo 4'};
-function cab(t,s){return'<div class="topo-verde"><p class="ola">'+esc(t)+'</p><h1>'+esc(s)+'</h1></div>'}
+function cab(t,s){return'<div class="topo-verde"><h1>'+esc(t)+'</h1>'+(s?'<p class="sub">'+esc(s)+'</p>':'')+'</div>'}
+var PEND=null;
 function comprar(p){
- var m=MODS.filter(function(x){return x.n===p})[0];
- var desc=p===0?'Os 4 módulos da prova. Hoje o Módulo 1 está pronto; os Módulos 2, 3 e 4 entram no seu acesso quando forem lançados.':(m?esc(m.t)+'. Todas as questões e conversas do módulo, com explicação de cada alternativa e participação no placar.':'');
- var h=cab('Desbloquear',MODN[p]+' por '+PRECO[p])+'<div class="folha"><section class="painel"><p>'+desc+'</p><p>Pagamento único, sem mensalidade. Você tem 7 dias para pedir reembolso.</p>';
- if(!USER){h+='<p><b>Primeiro, entre com seu e-mail.</b> Use o mesmo e-mail na compra: é por ele que o acesso é liberado.</p><button class="btn" id="cp-entrar">Entrar para comprar</button>'}
- else{h+='<p>Na página de pagamento, use o e-mail <b>'+esc(USER.email)+'</b>. O acesso é liberado nele.</p><p class="linha"><button class="btn am" id="cp-ir">Comprar na Kiwify</button><button class="btn sec" id="cp-ok">Já comprei, atualizar</button></p>'}
- h+='</section>'+(p!==0&&!COMBO?'<section class="painel"><h3>Prefere tudo de uma vez?</h3><p>Os 4 módulos por '+PRECO[0]+', em vez de R$ 39,60 separados.</p><button class="btn sec peq" id="cp-tudo">Ver todos os módulos</button></section>':'')+'<p class="linha"><button class="btn sec" id="cp-volta">Voltar</button></p></div>';
+ var itens=p===0?['Módulo 1 completo agora: '+tq(1)+' questões e '+td(1)+' conversas','Módulos 2, 3 e 4 entram no seu acesso quando forem lançados (pré-venda)','Simulado, revisão de erros e placar de cada módulo']:[tq(p)+' questões com o porquê de cada alternativa',td(p)+' conversas de atendimento','Simulado de 20 questões e revisão de erros','Participação no placar'];
+ var h='<div class="folha"><button class="volta-link" id="cp-volta">'+IC.volta+'Voltar</button>'+cab(MODN[p],p===0?'Os 4 módulos da prova':(MODS[p-1]?MODS[p-1].t:''))+'<section class="painel compra"><p class="preco">'+PRECO[p]+'<small>pagamento único</small></p><ul class="inclui">'+itens.map(function(t){return'<li>'+IC.chk+esc(t)+'</li>'}).join('')+'</ul><p class="sub">Você tem 7 dias para pedir reembolso.</p>';
+ if(!USER){h+='<p>Primeiro, entre com seu e-mail. É por ele que liberamos o acesso.</p><button class="btn" id="cp-entrar">Entrar para desbloquear</button>'}
+ else{h+='<p>Pague com o e-mail <b>'+esc(USER.email)+'</b>. É por ele que liberamos o acesso.</p><div class="linha"><button class="btn am" id="cp-ir">Desbloquear por '+PRECO[p]+'</button><button class="btn sec" id="cp-ok">Já paguei: liberar meu acesso</button></div><p class="sub">O pagamento é feito na Kiwify, por Pix ou cartão.</p>'}
+ h+='</section>'+(p!==0&&!COMBO?'<button class="faixa tudo" id="cp-tudo"><span class="fx"><b>Prefere todos os módulos?</b><span>'+PRECO[0]+' em vez de R$ 39,60 separados. Módulos 2, 3 e 4 em pré-venda.</span></span>'+IC.chev+'</button>':'')+'</div>';
  TABS.style.display='flex';APP.innerHTML=h;window.scrollTo(0,0);foco();
- var e=document.getElementById('cp-entrar');if(e)e.onclick=function(){aba='conta';tela()};
+ var e=document.getElementById('cp-entrar');if(e)e.onclick=function(){PEND=p;aba='conta';tela()};
  var i=document.getElementById('cp-ir');if(i)i.onclick=function(){if(!LINKS[p]){toast('A venda abre em breve.');return}window.open(LINKS[p],'_blank','noopener')};
- var o=document.getElementById('cp-ok');if(o)o.onclick=function(){carregar(true)};
+ var o=document.getElementById('cp-ok');if(o)o.onclick=function(){carregar(true,function(){if(p===0?COMBO:ACESSO[p]){toast('Acesso liberado.');aba='inicio';tela()}else{comprar(p);toast('Ainda não encontramos o pagamento. Pode levar alguns minutos.')}})};
  var t=document.getElementById('cp-tudo');if(t)t.onclick=function(){comprar(0)};
  document.getElementById('cp-volta').onclick=function(){tela()};
 }
 function conta(){
  if(!USER){
-  APP.innerHTML=cab('Entrar','Sua conta Finora')+'<div class="folha"><section class="painel">'+htmlLogin()+'</section><p class="aviso">Ao entrar, você concorda com os Termos de uso e a Política de privacidade.</p></div>';
+  APP.innerHTML=cab('Entrar','Sem senha: enviamos um código para o seu e-mail')+'<div class="folha"><section class="painel">'+htmlLogin()+'</section><p class="aviso">Ao entrar, você concorda com os Termos de uso e a Política de privacidade.</p></div>';
   ligaLogin();return}
  var lib=[0,1,2,3,4].filter(function(n){return n===0?COMBO:ACESSO[n]&&!COMBO});
- var h=cab('Sua conta',USER.email)+'<div class="folha"><section class="painel"><h3>Nome no placar</h3><p>Aparece como primeiro nome e inicial do sobrenome (ex.: Ana S.).</p><input id="nm" class="campo" maxlength="60" autocomplete="name" value="'+esc(PERFIL&&PERFIL.nome||'')+'" aria-label="Seu nome"><label class="chk"><input type="checkbox" id="np"'+(!PERFIL||PERFIL.no_placar?' checked':'')+'> Aparecer no placar</label><p class="linha"><button class="btn peq" id="salva-nm">Salvar</button></p></section>'+
- '<section class="painel"><h3>Seu acesso</h3><p>'+(lib.length?lib.map(function(n){return MODN[n]}).join(', '):'Versão grátis: 10 questões e 5 conversas.')+'</p><p class="linha"><button class="btn sec peq" id="atualiza">Atualizar acesso</button>'+(COMBO?'':'<button class="btn am peq" id="ct-tudo">Liberar todos por '+PRECO[0]+'</button>')+'</p></section>'+
- '<section class="painel"><h3>Sair ou excluir</h3><p class="linha"><button class="btn sec peq" id="sair-conta">Sair da conta</button><button class="btn sec peq" id="excluir">Excluir minha conta</button></p></section></div>';
+ var h=cab('Sua conta',USER.email)+'<div class="folha"><section class="painel"><h3>Nome no placar</h3><p>Aparece como primeiro nome e inicial do sobrenome (ex.: Ana S.).</p><input id="nm" class="campo" maxlength="60" autocomplete="name" value="'+esc(PERFIL&&PERFIL.nome||'')+'" aria-label="Seu nome"><label class="chk"><input type="checkbox" id="np"'+(!PERFIL||PERFIL.no_placar?' checked':'')+'> Aparecer no placar</label><p class="linha"><button class="btn peq" id="salva-nm">Salvar nome</button></p></section>'+
+ '<section class="painel"><h3>Seu acesso</h3><p>'+(lib.length?lib.map(function(n){return MODN[n]}).join(', '):'Versão grátis: 10 questões e '+DG.length+' conversas.')+'</p><p class="linha"><button class="btn sec peq" id="atualiza">Já paguei: liberar meu acesso</button>'+(COMBO?'':'<button class="btn am peq" id="ct-tudo">Desbloquear todos por '+PRECO[0]+'</button>')+'</p></section>'+
+ '<section class="painel"><h3>Sair ou excluir</h3><p class="linha"><button class="btn sec peq" id="sair-conta">Sair da conta</button><button class="btn perigo peq" id="excluir">Excluir minha conta</button></p></section></div>';
  APP.innerHTML=h;
  document.getElementById('salva-nm').onclick=function(){var n=document.getElementById('nm').value.trim().replace(/\s+/g,' ');if(n.length<2){toast('Digite seu nome.');return}
-  var v={user_id:USER.id,nome:n,no_placar:document.getElementById('np').checked};sb.from('perfis').upsert(v).then(function(r){if(r.error){toast('Não foi possível salvar.');return}PERFIL=v;toast('Salvo.')})};
+  var v={user_id:USER.id,nome:n,no_placar:document.getElementById('np').checked};sb.from('perfis').upsert(v).then(function(r){if(r.error){toast('Não foi possível salvar.');return}PERFIL=v;toast('Nome salvo')})};
  document.getElementById('atualiza').onclick=function(){carregar(true)};
  var ct=document.getElementById('ct-tudo');if(ct)ct.onclick=function(){comprar(0)};
  document.getElementById('sair-conta').onclick=function(){sb.auth.signOut().then(function(){USER=null;aba='inicio';try{localStorage.removeItem(GRATIS)}catch(e){}carregar(false)})};
@@ -721,26 +828,26 @@ function conta(){
 }
 var PM=0;
 function placar(){
- var h=cab('Placar','Quem mais acerta')+'<div class="folha"><div class="chips" role="tablist">'+[0,1,2,3,4].map(function(n){return'<button role="tab" class="chip'+(PM===n?' on':'')+'" data-p="'+n+'" aria-selected="'+(PM===n)+'">'+(n===0?'Geral':'Módulo '+n)+'</button>'}).join('')+'</div>';
- h+='<p class="pq-erro">Conta a primeira resposta de cada questão paga, no simulado ou no treino. Entra quem respondeu pelo menos 10. '+(PM===0?'O placar geral é de quem tem todos os módulos.':'')+'</p><div id="pl"></div></div>';
+ var h=cab('Placar','Quem mais acerta nos módulos pagos')+'<div class="folha"><div class="chips" role="tablist">'+[0,1,2,3,4].map(function(n){return'<button role="tab" class="chip'+(PM===n?' on':'')+'" data-p="'+n+'" aria-selected="'+(PM===n)+'">'+(n===0?'Geral':'Módulo '+n)+'</button>'}).join('')+'</div>';
+ h+='<p class="intro">Vale a primeira resposta de cada questão paga. Aparece quem respondeu 10 ou mais.'+(PM===0?' O placar geral é de quem tem todos os módulos.':'')+'</p><div id="pl"></div></div>';
  APP.innerHTML=h;
  Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(b){b.onclick=function(){PM=+b.getAttribute('data-p');placar()}});
  var pl=document.getElementById('pl');
- if(!USER){pl.innerHTML='<section class="painel"><p>O placar é para quem desbloqueou algum módulo. Entre na sua conta para ver.</p><button class="btn" id="pl-entrar">Entrar</button></section>';document.getElementById('pl-entrar').onclick=function(){aba='conta';tela()};return}
+ if(!USER){pl.innerHTML='<section class="painel"><h3>Entre no placar</h3><p>O placar é de quem desbloqueou um módulo. Com o Módulo 1, você compete com quem estuda a mesma matéria.</p><div class="linha"><button class="btn am" id="pl-buy0">Desbloquear por '+PRECO[1]+'</button><button class="btn sec" id="pl-entrar">Já tenho conta</button></div></section>';document.getElementById('pl-entrar').onclick=function(){aba='conta';tela()};document.getElementById('pl-buy0').onclick=function(){comprar(1)};return}
  var dentro=PM===0?COMBO:ACESSO[PM];
- var aviso2=!dentro?'<section class="painel"><p>'+(PM===0?'Libere todos os módulos':'Desbloqueie o '+MODN[PM])+' para participar deste placar.</p><button class="btn am peq" id="pl-buy">Ver opções</button></section>':(!PERFIL||!PERFIL.nome?'<section class="painel"><p>Para aparecer, cadastre seu nome na sua conta.</p><button class="btn peq" id="pl-nome">Cadastrar nome</button></section>':'');
+ var aviso2=!dentro?'<section class="painel"><p>'+(PM===0?'Desbloqueie todos os módulos':'Desbloqueie o '+MODN[PM])+' para participar deste placar.</p><button class="btn am peq" id="pl-buy">Desbloquear por '+PRECO[PM===0?0:PM]+'</button></section>':(!PERFIL||!PERFIL.nome?'<section class="painel"><p>Para aparecer, cadastre seu nome na sua conta.</p><button class="btn peq" id="pl-nome">Cadastrar meu nome</button></section>':'');
  pl.innerHTML='<p class="carregando">Carregando…</p>';
  sb.rpc('placar',{m:PM}).then(function(r){
   if(r.error){pl.innerHTML='<p>Não foi possível carregar o placar agora.</p>';return}
   var linhas=r.data||[];
-  pl.innerHTML=aviso2+(linhas.length?'<ol class="rank">'+linhas.map(function(x){return'<li class="'+(x.eu?'eu':'')+'"><span class="pos">'+x.posicao+'º</span><span class="nm">'+esc(x.nome)+(x.eu?' (você)':'')+'</span><span class="pc">'+x.pct+'%</span><small>'+x.respondidas+' questões</small></li>'}).join('')+'</ol>':'<section class="painel"><p>Ninguém entrou neste placar ainda. Responda 10 questões pagas para aparecer.</p></section>');
+  pl.innerHTML=aviso2+(linhas.length?'<ol class="rank">'+linhas.map(function(x){return'<li class="'+(x.eu?'eu':'')+'"><span class="pos">'+x.posicao+'º</span><span class="nm">'+esc(x.nome)+(x.eu?' (você)':'')+'</span><span class="pc">'+x.pct+'%</span><small>'+x.respondidas+' questões</small></li>'}).join('')+'</ol>':'<section class="painel"><p>Ninguém neste placar ainda. Responda 10 questões pagas para aparecer.</p></section>');
   var b=document.getElementById('pl-buy');if(b)b.onclick=function(){comprar(PM===0?0:PM)};
   var n=document.getElementById('pl-nome');if(n)n.onclick=function(){aba='conta';tela()};
  },function(){pl.innerHTML='<p>Sem conexão.</p>'});
 }
 
 var GRATIS='finora-gratis-v1';
-function htmlLogin(){return'<form id="f-mail"><label for="em">Seu e-mail</label><input id="em" type="email" autocomplete="email" required class="campo" placeholder="voce@email.com"><p class="linha"><button class="btn">Receber código de acesso</button></p></form><form id="f-cod" hidden><label for="cd">Código de 6 números enviado ao seu e-mail</label><input id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="10" class="campo"><p class="linha"><button class="btn">Entrar</button><button type="button" class="btn sec" id="outro-mail">Usar outro e-mail</button></p></form><p class="bmsg2" id="cmsg" role="status"></p>'}
+function htmlLogin(destaque){return'<form id="f-mail"><label for="em">Seu e-mail</label><input id="em" type="email" autocomplete="email" required class="campo" placeholder="voce@email.com"><div class="linha"><button class="btn'+(destaque===false?' sec':'')+'">Receber código de acesso</button></div></form><form id="f-cod" hidden><label for="cd">Código de 6 dígitos</label><input id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="10" class="campo"><div class="linha"><button class="btn">Entrar</button><button type="button" class="btn sec" id="reenviar">Reenviar código</button></div><button type="button" class="volta-link" id="outro-mail">Usar outro e-mail</button></form><p class="bmsg2" id="cmsg" role="status"></p>'}
 function ligaLogin(){
  var fm=document.getElementById('f-mail'),fc=document.getElementById('f-cod'),msg=document.getElementById('cmsg'),email='';
  fm.onsubmit=function(ev){ev.preventDefault();email=document.getElementById('em').value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(email)){msg.textContent='Confira o e-mail.';return}
@@ -748,38 +855,42 @@ function ligaLogin(){
    if(r.error){msg.textContent=/rate|limit|429/i.test(r.error.message)?'Muitos pedidos seguidos. Espere um minuto e tente de novo.':'Não foi possível enviar o código agora. Tente de novo em instantes.';return}
    fm.hidden=true;fc.hidden=false;msg.textContent='Código enviado para '+email+'. Confira também a caixa de spam.';document.getElementById('cd').focus()},function(){msg.textContent='Sem conexão.'})};
  fc.onsubmit=function(ev){ev.preventDefault();var c=document.getElementById('cd').value.replace(/\D/g,'');if(c.length<6){msg.textContent='O código tem 6 números.';return}
-  msg.textContent='Conferindo…';sb.auth.verifyOtp({email:email,token:c,type:'email'}).then(function(r){if(r.error){msg.textContent='Código inválido ou vencido. Peça um novo.';return}aba='inicio';carregar(true)},function(){msg.textContent='Sem conexão.'})};
+  msg.textContent='Conferindo…';sb.auth.verifyOtp({email:email,token:c,type:'email'}).then(function(r){if(r.error){msg.textContent='Código inválido ou vencido. Toque em Reenviar código.';return}var pp=PEND;PEND=null;aba='inicio';carregar(true,pp!==null?function(){comprar(pp)}:null)},function(){msg.textContent='Sem conexão.'})};
  document.getElementById('outro-mail').onclick=function(){fc.hidden=true;fm.hidden=false;msg.textContent=''};
+ document.getElementById('reenviar').onclick=function(){if(!livre())return;msg.textContent='Enviando…';sb.auth.signInWithOtp({email:email,options:{shouldCreateUser:true}}).then(function(r){msg.textContent=r.error?(/rate|limit|429/i.test(r.error.message)?'Espere um minuto para pedir outro código.':'Não foi possível reenviar agora.'):'Enviamos um novo código para '+email+'.'},function(){msg.textContent='Sem conexão.'})};
 }
 function boasVindas(){
  TABS.style.display='none';
- APP.innerHTML='<div class="bv"><div class="bv-txt"><p class="bv-marca"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1e7a34"/><circle cx="32" cy="32" r="16" fill="none" stroke="#fff" stroke-width="6"/><circle cx="32" cy="32" r="6" fill="#fcaf17"/></svg>Finora</p><h1>Treine para a prova CPA atendendo clientes de verdade</h1><ul class="bv-lista"><li>Questões originais no formato da prova, com o porquê de cada alternativa</li><li>Conversas de atendimento: escolha a melhor resposta para o cliente</li><li>Simulado com resultado, revisão de erros e placar</li></ul></div>'+
- '<div class="bv-card"><h2>Entrar na sua conta</h2><p>Sem senha: enviamos um código para o seu e-mail.</p>'+htmlLogin()+'<div class="bv-ou"><span>ou</span></div><button class="btn am bv-gratis" id="b-gratis">Testar grátis</button><p class="bv-nota">10 questões e 5 conversas, sem cadastro.</p></div>'+
+ var d=DG[0],fala1=d?aspas(d.abertura):'',boa=d?aspas(d.passos[0].o.filter(function(o){return o.p===2})[0].t):'';
+ APP.innerHTML='<div class="bv"><div class="bv-txt"><p class="bv-marca"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1e7a34"/><circle cx="32" cy="32" r="16" fill="none" stroke="#fff" stroke-width="6"/><circle cx="32" cy="32" r="6" fill="#fcaf17"/></svg>Finora</p><h1>Treine para a prova CPA simulando atendimentos reais</h1><ul class="bv-lista"><li>'+IC.chk+'Questões originais no formato da prova, com o porquê de cada alternativa</li><li>'+IC.chk+'Conversas de atendimento: escolha a melhor resposta para o cliente</li><li>'+IC.chk+'Simulado com resultado, revisão de erros e placar</li></ul>'+(d?'<div class="bv-chat" aria-label="Exemplo de conversa"><div class="bolha cli">'+esc(fala1)+'</div><div class="bolha eu">'+esc(boa)+'</div></div>':'')+'</div>'+
+ '<div class="bv-card"><h2>Comece agora</h2><button class="btn am bv-gratis" id="b-gratis">Testar grátis</button><p class="bv-nota">10 questões e '+DG.length+' conversas, sem cadastro. Depois, a partir de '+PRECO[1]+', pagamento único.</p><div class="bv-ou"><span>ou entre na sua conta</span></div>'+htmlLogin(false)+'</div>'+
  '<p class="aviso bv-aviso">Material de treino original. Não reproduz questões da prova, não garante aprovação e não é um produto oficial da ANBIMA. Ao entrar, você concorda com os Termos de uso e a Política de privacidade.</p></div>';
  ligaLogin();
  document.getElementById('b-gratis').onclick=function(){try{localStorage.setItem(GRATIS,'1')}catch(e){}aba='inicio';tela()};
  window.scrollTo(0,0);foco();aviso('Bem-vindo ao Finora');
 }
 function erroCarga(){TABS.style.display='none';APP.innerHTML='<div class="erro-tela"><h2>Não foi possível carregar o Finora</h2><p>Verifique sua conexão e tente de novo.</p><button class="btn" id="de-novo">Tentar de novo</button></div>';document.getElementById('de-novo').onclick=function(){location.reload()}}
-function carregar(manter){
+function carregar(manter,depois){
  if(!window.supabase){erroCarga();return}
  if(!sb)sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
  APP.innerHTML='<p class="carregando" role="status" style="padding:24px">Carregando…</p>';
  sb.auth.getSession().then(function(r){
   USER=r.data&&r.data.session?r.data.session.user:null;
-  var tarefas=[sb.from('questoes').select('id,modulo,dif,nivel,c,e,a,amostra'),sb.from('dialogos').select('id,modulo,titulo,dados,amostra')];
+  var tarefas=[sb.from('questoes').select('id,modulo,dif,nivel,c,e,a,amostra'),sb.from('dialogos').select('id,modulo,titulo,dados,amostra'),sb.rpc('contagem')];
   if(USER)tarefas.push(sb.from('compras').select('produto,status').eq('status','aprovada'),sb.from('perfis').select('nome,no_placar').maybeSingle(),sb.from('progresso').select('dados').maybeSingle());
   return Promise.all(tarefas);
  }).then(function(rs){
   if(rs[0].error||rs[1].error)throw rs[0].error||rs[1].error;
+  var ct=rs[2]&&rs[2].data;if(ct&&ct.questoes)TOT={q:ct.questoes,d:ct.dialogos||{}};
   Q=rs[0].data.map(function(x){return{id:x.id,m:x.modulo,d:x.dif,n:x.nivel,c:x.c,e:x.e,a:x.a,amostra:x.amostra}});
   DG=rs[1].data.map(function(x){var d=x.dados;d.modulo=x.modulo;d.amostra=x.amostra;return d}).sort(function(a,b){return a.id<b.id?-1:1});
   ACESSO={};COMBO=false;PERFIL=null;
-  if(USER){(rs[2].data||[]).forEach(function(c){if(c.produto===0){COMBO=true;ACESSO={1:true,2:true,3:true,4:true}}else ACESSO[c.produto]=true});
-   PERFIL=rs[3].data||null;
-   var srv=rs[4].data&&rs[4].data.dados;if(srv&&typeof srv==='object'){var o=limpa(srv);for(var k in o){if(!(k in hist))hist[k]=o[k]}gravar()}}
+  if(USER){(rs[3].data||[]).forEach(function(c){if(c.produto===0){COMBO=true;ACESSO={1:true,2:true,3:true,4:true}}else ACESSO[c.produto]=true});
+   PERFIL=rs[4].data||null;
+   var srv=rs[5].data&&rs[5].data.dados;if(srv&&typeof srv==='object'){var o=limpa(srv);for(var k in o){if(!(k in hist))hist[k]=o[k]}gravar()}}
   var gr=false;try{gr=localStorage.getItem(GRATIS)==='1'}catch(e){}
   if(!USER&&!gr&&!manter){boasVindas();return}
+  if(depois){depois();return}
   if(!manter)aba='inicio';tela();
  }).catch(function(){erroCarga()});
 }
