@@ -384,6 +384,23 @@ details.outras summary{color:var(--accent-text)}
 .bv-aviso{color:var(--label-2)}
 .tabs::before{content:none}
 @media (min-width:900px){.tabs{padding-top:16px}.marca b{display:inline-flex}.marca{justify-content:space-between}}
+
+/* ===== Meio-termo: estrutura Apple, destaque no verde da Finora ===== */
+:root{--accent-fill:#1e7a34;--accent-text:#1e7a34;--accent-tint:rgba(30,122,52,.12);--verde-esc:#1e7a34;--verde-claro:rgba(30,122,52,.12);--btn:#1e7a34}
+@media (prefers-color-scheme:dark){:root{--accent-fill:#1e7a34;--accent-text:#6fd287;--accent-tint:rgba(111,210,135,.16);--verde-esc:#6fd287;--verde-claro:rgba(111,210,135,.16);--btn:#1e7a34}}
+:focus-visible{outline-color:#34c759}
+/* amarelo da marca nos pontos de venda */
+.mbuy{color:var(--accent-text)}
+.faixa.tudo{box-shadow:inset 4px 0 0 #fcaf17}
+.faixa.tudo b{color:var(--label)}
+.btn.am{background:#fcaf17;color:#1c1c1e}
+.bv-gratis{background:#fcaf17!important;color:#1c1c1e!important}
+/* tela de entrada: faixa da marca no topo, resto no padrao do sistema */
+.bv-txt{background:#173f21;color:#fff;border-radius:22px;padding:24px 22px}
+.bv-txt .bv-marca,.bv-txt h1{color:#fff}
+.bv-txt .bv-lista{color:#e6f5c8}
+.bv-txt .bv-lista li::before{color:#fcaf17}
+.bv-txt .logo{box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
 </style>
 <div id="raiz"><div id="app"></div><div id="sr" class="sr" role="status" aria-live="polite"></div></div>
 <nav class="tabs" id="tabs" aria-label="Navegação principal"></nav>
