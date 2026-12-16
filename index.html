@@ -4,7 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Finora: treino para a prova CPA</title>
-<meta name="claude:search" content="Aplicativo de treino para a certificação CPA. A pessoa faz simulados, treina com perguntas de múltipla escolha e atende clientes de banco em conversas de chat, vendo a explicação de cada resposta e acompanhando o progresso. Visual no estilo do iOS, com listas agrupadas, verde da marca nos botões e barra de abas flutuante; no computador, barra lateral.">
+<meta name="description" content="Treine para a prova CPA com questões originais, simulados com explicação de cada alternativa e conversas de atendimento. Teste grátis; módulo a partir de R$ 9,90.">
+<meta name="theme-color" content="#1e7a34">
+<link rel="canonical" href="https://murilozx2009-lab.github.io/finora/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Finora">
+<meta property="og:title" content="Finora: treino para a prova CPA">
+<meta property="og:description" content="Questões originais, simulados com explicação e conversas de atendimento. Teste grátis.">
+<meta property="og:url" content="https://murilozx2009-lab.github.io/finora/">
+<meta property="og:image" content="https://murilozx2009-lab.github.io/finora/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Finora: treine para a prova CPA simulando atendimentos reais">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%2380c342%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2712%27 fill=%27%23fcaf17%27/%3E%3C/svg%3E">
 <style>
 :root{--verde:#80c342;--verde-esc:#1f5a2c;--topo:#173f21;--verde-claro:#eaf5dc;--amarelo:#fcaf17;--amarelo-claro:#fff1d0;--cinza:#4c4d4f;--tinta:#1b2a1f;--linha:#dde6d5;--cartao:#ffffff;--fundo:#f4f7f1;--ok:#2a7a1b;--ok-bg:#e1f2cf;--erro:#a8372f;--erro-bg:#fbe5e2;--btn:#1f5a2c;--btn-t:#ffffff;--sec:#4c4d4f}
@@ -493,6 +506,16 @@ input[type=checkbox]{accent-color:#1e7a34}
 .nav-topo{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .nav-topo>span{min-width:0;flex:1}.nav-topo>.btn{flex:0 0 auto}
 @media (min-width:900px){.folha:not(.cheia) .painel,.folha:not(.cheia) .rank,.folha>.faixa,.folha>.lista,.folha>.intro{max-width:780px;margin-left:0;margin-right:0}}
+
+/* FAQ e obrigado */
+.bv-faq{grid-column:1/-1;max-width:760px;width:100%;margin:8px auto 0}
+.bv-faq h2{font-size:1.25rem;margin:0 0 10px;color:var(--label)}
+.bv-faq details{background:var(--bg-cell);border-radius:12px;margin-bottom:8px}
+.bv-faq summary{cursor:pointer;min-height:48px;padding:13px 16px;font-weight:600;color:var(--label);list-style-position:inside}
+.bv-faq details p{margin:0;padding:0 16px 14px;color:var(--label-2)}
+.aviso a,.painel a{color:var(--accent-text)}
+.obg{padding-top:calc(env(safe-area-inset-top) + 32px)}
+.obg h1{font-size:1.75rem;margin:0 0 8px;color:var(--label)}
 </style>
 <div id="raiz"><div id="app"></div><div id="sr" class="sr" role="status" aria-live="polite"></div></div>
 <nav class="tabs" id="tabs" aria-label="Navegação principal"></nav>
@@ -538,7 +561,10 @@ function prioriza(pool,n){
  var a=[],b=[],c=[];pool.forEach(function(q){var h=hist[q.id];if(!h)a.push(q);else if(h.u===false)b.push(q);else c.push(q)});
  var r=emb(a).concat(emb(b)).concat(emb(c));return n?r.slice(0,n):r}
 function aspas(t){return String(t==null?'':t).replace(/(^|[\s(:—-])'([^']+)'/g,'$1\u201c$2\u201d')}
-var TOT={q:{},d:{}};function tq(m){return TOT.q[m]||0}function td(m){return TOT.d[m]||0}
+var TOT={q:{},d:{}},ATE={};function dataBR(iso){try{return new Date(iso).toLocaleDateString('pt-BR')}catch(e){return''}}
+var SUP='finora.prep@gmail.com',PRAZO='até 3 dias úteis';
+function linkLegal(){return'<a href="termos.html">Termos de uso</a> e a <a href="privacidade.html">Política de privacidade</a>'}
+function tq(m){return TOT.q[m]||0}function td(m){return TOT.d[m]||0}
 function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
 function emb(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
@@ -566,7 +592,8 @@ function barra(){
  TABS.innerHTML='<div class="tab-marca"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1e7a34"/><circle cx="32" cy="32" r="16" fill="none" stroke="#fff" stroke-width="6"/><circle cx="32" cy="32" r="6" fill="#fcaf17"/></svg>Finora</div>'+it.map(function(x){return'<button data-a="'+x[0]+'"'+(aba===x[0]?' aria-current="page"':'')+'>'+IC[x[2]]+x[1]+'</button>'}).join('');
  Array.prototype.forEach.call(TABS.querySelectorAll('button[data-a]'),function(b){b.onclick=function(){aba=b.getAttribute('data-a');tela()}});
 }
-function tela(){EMS=false;barra();window.scrollTo(0,0);({inicio:inicio,treino:treino,conv:listaConv,placar:placar,prog:progresso,conta:conta})[aba]();foco();aviso({inicio:'Início',treino:'Treinar',conv:'Conversas',placar:'Placar',prog:'Progresso',conta:'Sua conta'}[aba])}
+function tituloPag(t){document.title=t?t+' · Finora':'Finora: treino para a prova CPA'}
+function tela(){EMS=false;barra();tituloPag({inicio:'',treino:'Treinar',conv:'Conversas',placar:'Placar',prog:'Progresso',conta:'Sua conta'}[aba]);window.scrollTo(0,0);({inicio:inicio,treino:treino,conv:listaConv,placar:placar,prog:progresso,conta:conta})[aba]();foco();aviso({inicio:'Início',treino:'Treinar',conv:'Conversas',placar:'Placar',prog:'Progresso',conta:'Sua conta'}[aba])}
 var MODS=[
  {n:1,on:true,p:'20%',t:'Sistema Financeiro Nacional e Órgãos Normativos',d:'Quem cria e quem fiscaliza as regras: CMN, Banco Central, CVM, Susep, FGC, Pix, juros e inflação.'},
  {n:2,on:false,p:'40%',t:'Renda Fixa e Renda Variável: conceitos essenciais',d:'Os produtos de investimento, o que cada um é e para quem serve.'},
@@ -672,7 +699,7 @@ function mostrar(){
  Array.prototype.forEach.call(document.querySelectorAll('.alt'),function(b){b.onclick=function(){marcar(b.getAttribute('data-l'))}});
  var ant=document.getElementById('ant');if(ant)ant.onclick=function(){if(!livre())return;ES.i--;mostrar()};
  document.getElementById('prox').onclick=function(){if(!livre())return;if(ult)resumo();else{ES.i++;mostrar()}};
- atualiza();salvarSessao();window.scrollTo(0,0);foco();aviso('Questão '+(ES.i+1)+' de '+n);
+ atualiza();salvarSessao();window.scrollTo(0,0);foco();tituloPag('Questão '+(ES.i+1)+' de '+n);aviso('Questão '+(ES.i+1)+' de '+n);
 }
 function regTreino(q,L){var id=q.id;if(!(id in ES.ant))ES.ant[id]=hist[id]?hist[id].u:null;var ok=L===q.r,nova=ES.ant[id]===false&&ok,velha=!!ES.cc[id];hist[id]={u:ok};ES.cc[id]=nova;hist._corr=Math.max(0,(hist._corr||0)+(nova?1:0)-(velha?1:0))}
 document.addEventListener('keydown',function(e){
@@ -753,7 +780,7 @@ function fim2(){
  var ob=document.getElementById('of-buy');if(ob)ob.onclick=function(){comprar(1)};
  var os=document.getElementById('of-salvar');if(os)os.onclick=function(){aba='conta';tela()};
  var se=document.getElementById('so-e');if(se)se.onclick=function(){var oc=se.getAttribute('data-o')!=='1';se.setAttribute('data-o',oc?'1':'0');se.textContent=oc?'Mostrar todas':'Mostrar só as erradas';Array.prototype.forEach.call(document.querySelectorAll('.rq.rok'),function(e){e.classList.toggle('oculta',oc)})};
- window.scrollTo(0,0);foco();aviso('Resultado: '+ac+' de '+n);
+ window.scrollTo(0,0);foco();tituloPag('Resultado');aviso('Resultado: '+ac+' de '+n);
 }
 function listaConv(){
  var h=cab('Conversas','Escolha a melhor resposta para cada fala do cliente')+'<div class="folha"><p class="intro">Vale a ordem do bom atendimento: entender o cliente antes de oferecer.</p><div class="lista">';
@@ -797,12 +824,12 @@ var MODN={0:'Todos os módulos',1:'Módulo 1',2:'Módulo 2',3:'Módulo 3',4:'Mó
 function cab(t,s){return'<div class="topo-verde"><h1>'+esc(t)+'</h1>'+(s?'<p class="sub">'+esc(s)+'</p>':'')+'</div>'}
 var PEND=null;
 function comprar(p){
- var itens=p===0?['Módulo 1 completo agora: '+tq(1)+' questões e '+td(1)+' conversas','Módulos 2, 3 e 4 entram no seu acesso quando forem lançados (pré-venda)','Simulado, revisão de erros e placar de cada módulo']:[tq(p)+' questões com o porquê de cada alternativa',td(p)+' conversas de atendimento','Simulado de 20 questões e revisão de erros','Participação no placar'];
- var h='<div class="folha"><button class="volta-link" id="cp-volta">'+IC.volta+'Voltar</button>'+cab(MODN[p],p===0?'Os 4 módulos da prova':(MODS[p-1]?MODS[p-1].t:''))+'<section class="painel compra"><p class="preco">'+PRECO[p]+'<small>pagamento único</small></p><ul class="inclui">'+itens.map(function(t){return'<li>'+IC.chk+esc(t)+'</li>'}).join('')+'</ul><p class="sub">Você tem 7 dias para pedir reembolso.</p>';
+ var itens=p===0?['Módulo 1 completo agora: '+tq(1)+' questões e '+td(1)+' conversas','Módulos 2, 3 e 4 entram no seu acesso quando forem lançados (pré-venda)','Simulado, revisão de erros e placar de cada módulo','Acesso de 12 meses a cada módulo, contados a partir do lançamento dele']:[tq(p)+' questões com o porquê de cada alternativa',td(p)+' conversas de atendimento','Simulado de 20 questões e revisão de erros','Participação no placar','Acesso por 12 meses a partir da compra'];
+ var h='<div class="folha"><button class="volta-link" id="cp-volta">'+IC.volta+'Voltar</button>'+cab(MODN[p],p===0?'Os 4 módulos da prova':(MODS[p-1]?MODS[p-1].t:''))+'<section class="painel compra"><p class="preco">'+PRECO[p]+'<small>pagamento único</small></p><ul class="inclui">'+itens.map(function(t){return'<li>'+IC.chk+esc(t)+'</li>'}).join('')+'</ul><p class="sub">Desistiu? Você tem 7 dias após a compra para pedir o dinheiro de volta.</p>';
  if(!USER){h+='<p>Primeiro, entre com seu e-mail. É por ele que liberamos o acesso.</p><button class="btn" id="cp-entrar">Entrar para desbloquear</button>'}
  else{h+='<p>Pague com o e-mail <b>'+esc(USER.email)+'</b>. É por ele que liberamos o acesso.</p><div class="linha"><button class="btn am" id="cp-ir">Desbloquear por '+PRECO[p]+'</button><button class="btn sec" id="cp-ok">Já paguei: liberar meu acesso</button></div><p class="sub">O pagamento é feito na Kiwify, por Pix ou cartão.</p>'}
  h+='</section>'+(p!==0&&!COMBO?'<button class="faixa tudo" id="cp-tudo"><span class="fx"><b>Prefere todos os módulos?</b><span>'+PRECO[0]+' em vez de R$ 39,60 separados. Módulos 2, 3 e 4 em pré-venda.</span></span>'+IC.chev+'</button>':'')+'</div>';
- TABS.style.display='flex';APP.innerHTML=h;window.scrollTo(0,0);foco();
+ TABS.style.display='flex';APP.innerHTML=h;window.scrollTo(0,0);foco();tituloPag('Desbloquear '+MODN[p]);
  var e=document.getElementById('cp-entrar');if(e)e.onclick=function(){PEND=p;aba='conta';tela()};
  var i=document.getElementById('cp-ir');if(i)i.onclick=function(){if(!LINKS[p]){toast('A venda abre em breve.');return}window.open(LINKS[p],'_blank','noopener')};
  var o=document.getElementById('cp-ok');if(o)o.onclick=function(){carregar(true,function(){if(p===0?COMBO:ACESSO[p]){toast('Acesso liberado.');aba='inicio';tela()}else{comprar(p);toast('Ainda não encontramos o pagamento. Pode levar alguns minutos.')}})};
@@ -811,11 +838,12 @@ function comprar(p){
 }
 function conta(){
  if(!USER){
-  APP.innerHTML=cab('Entrar','Sem senha: enviamos um código para o seu e-mail')+'<div class="folha"><section class="painel">'+htmlLogin()+'</section><p class="aviso">Ao entrar, você concorda com os Termos de uso e a Política de privacidade.</p></div>';
+  APP.innerHTML=cab('Entrar','Sem senha: enviamos um código para o seu e-mail')+'<div class="folha"><section class="painel">'+htmlLogin()+'</section><p class="aviso">Ao entrar, você concorda com os '+linkLegal()+'.</p></div>';
   ligaLogin();return}
  var lib=[0,1,2,3,4].filter(function(n){return n===0?COMBO:ACESSO[n]&&!COMBO});
  var h=cab('Sua conta',USER.email)+'<div class="folha"><section class="painel"><h3>Nome no placar</h3><p>Aparece como primeiro nome e inicial do sobrenome (ex.: Ana S.).</p><input id="nm" class="campo" maxlength="60" autocomplete="name" value="'+esc(PERFIL&&PERFIL.nome||'')+'" aria-label="Seu nome"><label class="chk"><input type="checkbox" id="np"'+(!PERFIL||PERFIL.no_placar?' checked':'')+'> Aparecer no placar</label><p class="linha"><button class="btn peq" id="salva-nm">Salvar nome</button></p></section>'+
- '<section class="painel"><h3>Seu acesso</h3><p>'+(lib.length?lib.map(function(n){return MODN[n]}).join(', '):'Versão grátis: 10 questões e '+DG.length+' conversas.')+'</p><p class="linha"><button class="btn sec peq" id="atualiza">Já paguei: liberar meu acesso</button>'+(COMBO?'':'<button class="btn am peq" id="ct-tudo">Desbloquear todos por '+PRECO[0]+'</button>')+'</p></section>'+
+ '<section class="painel"><h3>Seu acesso</h3>'+([1,2,3,4].filter(function(n){return ACESSO[n]}).length?'<ul class="inclui">'+[1,2,3,4].filter(function(n){return ACESSO[n]}).map(function(n){return'<li>'+IC.chk+'Módulo '+n+': até '+dataBR(ATE[n])+'</li>'}).join('')+'</ul>'+(COMBO?'<p class="sub">Combo: os Módulos 2, 3 e 4 valem por 12 meses a partir do lançamento de cada um.</p>':''):'<p>Versão grátis: 10 questões e '+DG.length+' conversas.</p>')+'<p class="linha"><button class="btn sec peq" id="atualiza">Já paguei: liberar meu acesso</button>'+(COMBO?'':'<button class="btn am peq" id="ct-tudo">Desbloquear todos por '+PRECO[0]+'</button>')+'</p></section>'+
+ '<section class="painel"><h3>Ajuda</h3><p>Escreva para <a href="mailto:'+SUP+'">'+SUP+'</a>. Respondemos em '+PRAZO+'.</p><p class="sub">'+linkLegal().replace('e a','·')+'</p></section>'+
  '<section class="painel"><h3>Sair ou excluir</h3><p class="linha"><button class="btn sec peq" id="sair-conta">Sair da conta</button><button class="btn perigo peq" id="excluir">Excluir minha conta</button></p></section></div>';
  APP.innerHTML=h;
  document.getElementById('salva-nm').onclick=function(){var n=document.getElementById('nm').value.trim().replace(/\s+/g,' ');if(n.length<2){toast('Digite seu nome.');return}
@@ -855,7 +883,7 @@ function ligaLogin(){
    if(r.error){msg.textContent=/rate|limit|429/i.test(r.error.message)?'Muitos pedidos seguidos. Espere um minuto e tente de novo.':'Não foi possível enviar o código agora. Tente de novo em instantes.';return}
    fm.hidden=true;fc.hidden=false;msg.textContent='Código enviado para '+email+'. Confira também a caixa de spam.';document.getElementById('cd').focus()},function(){msg.textContent='Sem conexão.'})};
  fc.onsubmit=function(ev){ev.preventDefault();var c=document.getElementById('cd').value.replace(/\D/g,'');if(c.length<6){msg.textContent='O código tem 6 números.';return}
-  msg.textContent='Conferindo…';sb.auth.verifyOtp({email:email,token:c,type:'email'}).then(function(r){if(r.error){msg.textContent='Código inválido ou vencido. Toque em Reenviar código.';return}var pp=PEND;PEND=null;aba='inicio';carregar(true,pp!==null?function(){comprar(pp)}:null)},function(){msg.textContent='Sem conexão.'})};
+  msg.textContent='Conferindo…';sb.auth.verifyOtp({email:email,token:c,type:'email'}).then(function(r){if(r.error){msg.textContent='Código inválido ou vencido. Toque em Reenviar código.';return}var pp=PEND;PEND=null;aba='inicio';var ob=document.querySelector('.obg');carregar(true,ob?function(){confirmaPag(0)}:(pp!==null?function(){comprar(pp)}:null))},function(){msg.textContent='Sem conexão.'})};
  document.getElementById('outro-mail').onclick=function(){fc.hidden=true;fm.hidden=false;msg.textContent=''};
  document.getElementById('reenviar').onclick=function(){if(!livre())return;msg.textContent='Enviando…';sb.auth.signInWithOtp({email:email,options:{shouldCreateUser:true}}).then(function(r){msg.textContent=r.error?(/rate|limit|429/i.test(r.error.message)?'Espere um minuto para pedir outro código.':'Não foi possível reenviar agora.'):'Enviamos um novo código para '+email+'.'},function(){msg.textContent='Sem conexão.'})};
 }
@@ -863,11 +891,22 @@ function boasVindas(){
  TABS.style.display='none';
  var d=DG[0],fala1=d?aspas(d.abertura):'',boa=d?aspas(d.passos[0].o.filter(function(o){return o.p===2})[0].t):'';
  APP.innerHTML='<div class="bv"><div class="bv-txt"><p class="bv-marca"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1e7a34"/><circle cx="32" cy="32" r="16" fill="none" stroke="#fff" stroke-width="6"/><circle cx="32" cy="32" r="6" fill="#fcaf17"/></svg>Finora</p><h1>Treine para a prova CPA simulando atendimentos reais</h1><ul class="bv-lista"><li>'+IC.chk+'Questões originais no formato da prova, com o porquê de cada alternativa</li><li>'+IC.chk+'Conversas de atendimento: escolha a melhor resposta para o cliente</li><li>'+IC.chk+'Simulado com resultado, revisão de erros e placar</li></ul>'+(d?'<div class="bv-chat" aria-label="Exemplo de conversa"><div class="bolha cli">'+esc(fala1)+'</div><div class="bolha eu">'+esc(boa)+'</div></div>':'')+'</div>'+
- '<div class="bv-card"><h2>Comece agora</h2><button class="btn am bv-gratis" id="b-gratis">Testar grátis</button><p class="bv-nota">10 questões e '+DG.length+' conversas, sem cadastro. Depois, a partir de '+PRECO[1]+', pagamento único.</p><div class="bv-ou"><span>ou entre na sua conta</span></div>'+htmlLogin(false)+'</div>'+
- '<p class="aviso bv-aviso">Material de treino original. Não reproduz questões da prova, não garante aprovação e não é um produto oficial da ANBIMA. Ao entrar, você concorda com os Termos de uso e a Política de privacidade.</p></div>';
+ '<div class="bv-card"><h2>Comece agora</h2><button class="btn am bv-gratis" id="b-gratis">Testar grátis</button><p class="bv-nota">10 questões e '+DG.length+' conversas, sem cadastro. Depois, a partir de '+PRECO[1]+', pagamento único, com acesso por 12 meses.</p><div class="bv-ou"><span>ou entre na sua conta</span></div>'+htmlLogin(false)+'</div>'+
+ '<section class="bv-faq" aria-labelledby="faq-t"><h2 id="faq-t">Perguntas frequentes</h2><details><summary>O Finora é da ANBIMA?</summary><p>Não. É um material de treino independente, com questões originais. Não reproduz questões da prova e não garante aprovação.</p></details><details><summary>O que vem na versão grátis?</summary><p>10 questões e 5 conversas de atendimento do Módulo 1, com resultado e explicação de cada resposta. Não precisa de cadastro.</p></details><details><summary>Quanto custa e por quanto tempo vale?</summary><p>Cada módulo custa R$ 9,90 e os 4 módulos saem por R$ 34,90, em pagamento único. O acesso vale 12 meses a partir da compra. No combo, os Módulos 2, 3 e 4 valem 12 meses a partir do lançamento de cada um.</p></details><details><summary>E se eu não gostar?</summary><p>Você pode desistir em até 7 dias após a compra e recebe o valor de volta. Basta escrever para finora.prep@gmail.com.</p></details><details><summary>Funciona no celular? Como falo com vocês?</summary><p>Funciona no navegador do celular, tablet e computador, sem instalar nada. Dúvidas: finora.prep@gmail.com. Respondemos em até 3 dias úteis.</p></details></section><p class="aviso bv-aviso">Material de treino original. Não reproduz questões da prova, não garante aprovação e não é um produto oficial da ANBIMA. Ao entrar, você concorda com os '+linkLegal()+'. Contato: <a href="mailto:'+SUP+'">'+SUP+'</a>.</p></div>';
  ligaLogin();
  document.getElementById('b-gratis').onclick=function(){try{localStorage.setItem(GRATIS,'1')}catch(e){}aba='inicio';tela()};
- window.scrollTo(0,0);foco();aviso('Bem-vindo ao Finora');
+ window.scrollTo(0,0);foco();tituloPag('');aviso('Bem-vindo ao Finora');
+}
+function confirmaPag(n){
+ TABS.style.display='none';tituloPag('Pagamento recebido');
+ var lib=[1,2,3,4].some(function(m){return ACESSO[m]});
+ if(lib){APP.innerHTML='<div class="folha cheia obg"><div class="painel res"><h1>Acesso liberado</h1><p>Obrigado pela compra. Bons estudos!</p><ul class="inclui">'+[1,2,3,4].filter(function(m){return ACESSO[m]}).map(function(m){return'<li>'+IC.chk+'Módulo '+m+': até '+dataBR(ATE[m])+'</li>'}).join('')+'</ul><div class="linha"><button class="btn" id="obg-ir">Começar a estudar</button></div></div></div>';
+  document.getElementById('obg-ir').onclick=function(){aba='inicio';tela()};aviso('Acesso liberado');return}
+ if(!USER){APP.innerHTML='<div class="folha cheia obg"><div class="painel"><h1>Pagamento recebido</h1><p>Para liberar, entre com o <b>mesmo e-mail que você usou na compra</b>.</p>'+htmlLogin()+'</div><p class="aviso">Dúvidas: <a href="mailto:'+SUP+'">'+SUP+'</a>. Respondemos em '+PRAZO+'.</p></div>';ligaLogin();return}
+ if(n>=24){APP.innerHTML='<div class="folha cheia obg"><div class="painel"><h1>Ainda confirmando</h1><p>O pagamento ainda não chegou para <b>'+esc(USER.email)+'</b>. Pix costuma levar poucos minutos; cartão pode levar mais. Você pode fechar esta página: o acesso aparece sozinho quando for confirmado.</p><p>Se usou outro e-mail na compra, ou se passar de 1 hora, escreva para <a href="mailto:'+SUP+'">'+SUP+'</a> com o número do pedido. Respondemos em '+PRAZO+'.</p><div class="linha"><button class="btn" id="obg-de-novo">Conferir de novo</button><button class="btn sec" id="obg-ini">Ir para o início</button></div></div></div>';
+  document.getElementById('obg-de-novo').onclick=function(){carregar(true,function(){confirmaPag(0)})};document.getElementById('obg-ini').onclick=function(){aba='inicio';tela()};return}
+ APP.innerHTML='<div class="folha cheia obg"><div class="painel"><h1>Confirmando seu pagamento…</h1><p role="status">Isso costuma levar menos de um minuto. Não precisa atualizar a página.</p><div class="barra"><i style="width:'+Math.min(100,(n+1)/24*100)+'%"></i></div></div></div>';
+ setTimeout(function(){carregar(true,function(){confirmaPag(n+1)})},5000);
 }
 function erroCarga(){TABS.style.display='none';APP.innerHTML='<div class="erro-tela"><h2>Não foi possível carregar o Finora</h2><p>Verifique sua conexão e tente de novo.</p><button class="btn" id="de-novo">Tentar de novo</button></div>';document.getElementById('de-novo').onclick=function(){location.reload()}}
 function carregar(manter,depois){
@@ -877,18 +916,19 @@ function carregar(manter,depois){
  sb.auth.getSession().then(function(r){
   USER=r.data&&r.data.session?r.data.session.user:null;
   var tarefas=[sb.from('questoes').select('id,modulo,dif,nivel,c,e,a,amostra'),sb.from('dialogos').select('id,modulo,titulo,dados,amostra'),sb.rpc('contagem')];
-  if(USER)tarefas.push(sb.from('compras').select('produto,status').eq('status','aprovada'),sb.from('perfis').select('nome,no_placar').maybeSingle(),sb.from('progresso').select('dados').maybeSingle());
+  if(USER)tarefas.push(sb.rpc('meus_acessos'),sb.from('perfis').select('nome,no_placar').maybeSingle(),sb.from('progresso').select('dados').maybeSingle());
   return Promise.all(tarefas);
  }).then(function(rs){
   if(rs[0].error||rs[1].error)throw rs[0].error||rs[1].error;
   var ct=rs[2]&&rs[2].data;if(ct&&ct.questoes)TOT={q:ct.questoes,d:ct.dialogos||{}};
   Q=rs[0].data.map(function(x){return{id:x.id,m:x.modulo,d:x.dif,n:x.nivel,c:x.c,e:x.e,a:x.a,amostra:x.amostra}});
   DG=rs[1].data.map(function(x){var d=x.dados;d.modulo=x.modulo;d.amostra=x.amostra;return d}).sort(function(a,b){return a.id<b.id?-1:1});
-  ACESSO={};COMBO=false;PERFIL=null;
-  if(USER){(rs[3].data||[]).forEach(function(c){if(c.produto===0){COMBO=true;ACESSO={1:true,2:true,3:true,4:true}}else ACESSO[c.produto]=true});
+  ACESSO={};ATE={};COMBO=false;PERFIL=null;
+  if(USER){(rs[3].data||[]).forEach(function(c){ACESSO[c.modulo]=true;ATE[c.modulo]=c.ate;if(c.combo)COMBO=true});
    PERFIL=rs[4].data||null;
    var srv=rs[5].data&&rs[5].data.dados;if(srv&&typeof srv==='object'){var o=limpa(srv);for(var k in o){if(!(k in hist))hist[k]=o[k]}gravar()}}
   var gr=false;try{gr=localStorage.getItem(GRATIS)==='1'}catch(e){}
+  if(!depois&&/[?&]pago=1/.test(location.search)){try{history.replaceState(null,'',location.pathname)}catch(e){}confirmaPag(0);return}
   if(!USER&&!gr&&!manter){boasVindas();return}
   if(depois){depois();return}
   if(!manter)aba='inicio';tela();
