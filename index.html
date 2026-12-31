@@ -516,6 +516,16 @@ input[type=checkbox]{accent-color:#1e7a34}
 .aviso a,.painel a{color:var(--accent-text)}
 .obg{padding-top:calc(env(safe-area-inset-top) + 32px)}
 .obg h1{font-size:1.75rem;margin:0 0 8px;color:var(--label)}
+
+.modsel{display:flex;gap:6px;overflow-x:auto;margin:0 0 14px;padding:2px 0;scrollbar-width:none}
+.modsel .ms{flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--fill-2);color:var(--label);font:600 .9375rem var(--font);cursor:pointer}
+.modsel .ms.on{background:#1e7a34;color:#fff}
+.mod.atual{box-shadow:inset 0 0 0 2px #1e7a34}
+.oferta.mini{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.oferta.mini p{margin:0}
+.fonte{margin:10px 0 0;font-size:.875rem;color:var(--label-2)}.fonte a{white-space:nowrap}
+.garantias{margin:12px 0;padding:12px 14px;border-radius:12px;background:var(--bg-grouped)}.garantias p{margin:0 0 6px;font-size:.9375rem}.garantias p:last-child{margin:0}
+.plano-l{list-style:none;margin:0;padding:0}.plano-l li{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:.5px solid var(--separator);font-size:.9375rem}.plano-l li:first-child{border-top:0}.plano-l .pd{min-width:52px;color:var(--label-2);font-variant-numeric:tabular-nums}.plano-l .pt{flex:1}.plano-l li.hoje .pt{font-weight:700}.plano-l li.feito .pt{color:var(--label-2)}.plano-f{margin-bottom:12px}
 </style>
 <div id="raiz"><div id="app"></div><div id="sr" class="sr" role="status" aria-live="polite"></div></div>
 <nav class="tabs" id="tabs" aria-label="Navegação principal"></nav>
@@ -585,7 +595,7 @@ var IC={
  t_placar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>',
  t_prog:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 20V12M12 20V5M19 20v-5"/></svg>'
 };
-function totais(){var r=0,e=0;for(var k in hist){if(k.indexOf('conv:')===0||k.charAt(0)==='_')continue;if(hist[k]&&hist[k].u)r++;else e++}return{certas:r,erradas:e,vistas:r+e}}
+function totais(){var r=0,e=0,pre='M'+MOD+'-';for(var k in hist){if(k.indexOf(pre)!==0)continue;if(hist[k]&&hist[k].u)r++;else e++}return{certas:r,erradas:e,vistas:r+e}}
 function barra(){
  var it=[['inicio','Início','t_inicio'],['treino','Treinar','t_treino'],['conv','Conversas','t_conv'],['placar','Placar','t_placar'],['prog','Progresso','t_prog']];
  TABS.style.display='flex';
@@ -593,19 +603,23 @@ function barra(){
  Array.prototype.forEach.call(TABS.querySelectorAll('button[data-a]'),function(b){b.onclick=function(){aba=b.getAttribute('data-a');tela()}});
 }
 function tituloPag(t){document.title=t?t+' · Finora':'Finora: treino para a prova CPA'}
-function tela(){EMS=false;barra();tituloPag({inicio:'',treino:'Treinar',conv:'Conversas',placar:'Placar',prog:'Progresso',conta:'Sua conta'}[aba]);window.scrollTo(0,0);({inicio:inicio,treino:treino,conv:listaConv,placar:placar,prog:progresso,conta:conta})[aba]();foco();aviso({inicio:'Início',treino:'Treinar',conv:'Conversas',placar:'Placar',prog:'Progresso',conta:'Sua conta'}[aba])}
+function tela(){EMS=false;barra();tituloPag({inicio:'',treino:'Treinar',conv:'Conversas',placar:'Placar',prog:'Progresso',conta:'Sua conta',plano:'Plano de estudo'}[aba]);window.scrollTo(0,0);({inicio:inicio,treino:treino,conv:listaConv,placar:placar,prog:progresso,conta:conta,plano:plano})[aba]();foco();aviso({inicio:'Início',treino:'Treinar',conv:'Conversas',placar:'Placar',prog:'Progresso',conta:'Sua conta',plano:'Plano de estudo'}[aba])}
 var MODS=[
  {n:1,on:true,p:'20%',t:'Sistema Financeiro Nacional e Órgãos Normativos',d:'Quem cria e quem fiscaliza as regras: CMN, Banco Central, CVM, Susep, FGC, Pix, juros e inflação.'},
- {n:2,on:false,p:'40%',t:'Renda Fixa e Renda Variável: conceitos essenciais',d:'Os produtos de investimento, o que cada um é e para quem serve.'},
- {n:3,on:false,p:'30%',t:'Relacionamento com o Cliente',d:'Prospecção, atendimento e suporte: ética, perfil do cliente e conduta.'},
- {n:4,on:false,p:'10%',t:'Inovações e Desenvolvimento no Mercado',d:'Novidades do mercado financeiro, como ESG e tecnologia.'}];
+ {n:2,on:true,p:'40%',t:'Renda Fixa e Renda Variável: conceitos essenciais',d:'Tesouro Direto, CDB e FGC, ações, fundos, COE, previdência e a tributação de cada um.'},
+ {n:3,on:true,p:'30%',t:'Relacionamento com o Cliente',d:'Finanças pessoais, perfil do investidor, ética, lavagem de dinheiro e LGPD.'},
+ {n:4,on:true,p:'10%',t:'Inovações e Desenvolvimento no Mercado',d:'ESG e fundos sustentáveis, cripto e tokenização, Open Finance, IA e Pix.'}];
+var MOD=1,QALL=[],DGALL=[];try{MOD=+localStorage.getItem('finora-mod')||1}catch(e){}if(!(MOD>=1&&MOD<=4))MOD=1;
+function setMod(m){MOD=m;try{localStorage.setItem('finora-mod',String(m))}catch(e){}Q=QALL.filter(function(q){return q.m===m});DG=DGALL.filter(function(d){return d.modulo===m})}
+function modSel(){return'<div class="modsel" role="group" aria-label="Módulo">'+[1,2,3,4].map(function(m){return'<button class="ms'+(m===MOD?' on':'')+'" data-ms="'+m+'" aria-pressed="'+(m===MOD)+'">Módulo '+m+'</button>'}).join('')+'</div>'}
+function ligaModSel(){Array.prototype.forEach.call(document.querySelectorAll('[data-ms]'),function(b){b.onclick=function(){setMod(+b.getAttribute('data-ms'));tela()}})}
 var DICAS=[['Antes do texto','Comece pela pergunta no fim do enunciado. Depois leia o resto procurando só o que ela pede.','a'],['Eliminar primeiro','Descarte as duas alternativas mais absurdas e compare as que sobraram.','b'],['No atendimento','Entenda o cliente antes de oferecer. Objetivo, prazo e perfil vêm primeiro.','c']];
 var GLOS='<details class="outras" style="margin:0 0 18px"><summary>O que é a CPA? E o que significam as siglas</summary><p style="margin:8px 0">A CPA é uma certificação profissional da ANBIMA. Segundo o edital, a prova tem 50 questões, 2h30 de duração e exige 70% de acertos (35 questões).</p><p style="margin:6px 0"><b>SFN</b>: Sistema Financeiro Nacional. <b>CMN</b>: Conselho Monetário Nacional. <b>BC</b>: Banco Central. <b>CVM</b>: Comissão de Valores Mobiliários. <b>Susep</b>: Superintendência de Seguros Privados. <b>CNSP</b>: Conselho Nacional de Seguros Privados. <b>Previc</b>: Superintendência Nacional de Previdência Complementar. <b>EFPC</b>: Entidade Fechada de Previdência Complementar. <b>FGC</b>: Fundo Garantidor de Créditos. <b>Copom</b>: Comitê de Política Monetária. <b>Selic</b>: taxa básica de juros da economia. <b>SPB</b>: Sistema de Pagamentos Brasileiro. <b>SPI</b>: Sistema de Pagamentos Instantâneos (base do Pix). <b>DICT</b>: Diretório de Identificadores de Contas Transacionais (as chaves do Pix). <b>LBTR</b>: Liquidação Bruta em Tempo Real. <b>SFI</b>: Sistema Financeiro Imobiliário. <b>LCI</b>: Letra de Crédito Imobiliário. <b>CRI</b>: Certificado de Recebíveis Imobiliários. <b>DPGE</b>: Depósito a Prazo com Garantia Especial.</p></details>';
 function inicio(){
  var t=totais(),ult=hist._ultimo;
  var SS=hist._ses||{},cards=[],cont='';
  ['simulado','livre'].forEach(function(m){var x=SS[m];if(x)cards.push({k:m,h:'<button class="cont" data-c="'+m+'"><span class="ft">'+IC[x.ic||'liv']+'</span><span><small>'+(m==='simulado'?'Simulado':'Treino')+' em andamento</small><strong>'+esc(x.rot)+'</strong><small>Continuar na questão '+(x.i+1)+' de '+x.ids.length+'</small></span></button>'})});
- var CVs=hist._conv,dcv=CVs&&DG.filter(function(x){return x.id===CVs.id})[0];
+ var CVs=hist._conv,dcv=CVs&&DGALL.filter(function(x){return x.id===CVs.id})[0];
  if(dcv)cards.push({k:'conv',h:'<button class="cont" data-c="conv"><span class="ft">'+IC.conv+'</span><span><small>Conversa em andamento</small><strong>'+esc(dcv.titulo)+'</strong><small>Continuar no passo '+(CVs.i+1)+' de '+dcv.passos.length+'</small></span></button>'});
  if(!cards.length){
   if(ult&&ult.tipo==='Conversa')cards.push({k:'ult',h:'<button class="cont" data-c="ult"><span class="ft">'+IC.conv+'</span><span><small>Última conversa</small><strong>'+esc(ult.rotulo)+'</strong><small>Toque para atender de novo</small></span></button>'});
@@ -613,12 +627,13 @@ function inicio(){
  cont=cards.map(function(c){return c.h}).join('');
  APP.innerHTML='<div class="topo-verde home"><div class="marca"><b><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1e7a34"/><circle cx="32" cy="32" r="16" fill="none" stroke="#fff" stroke-width="6"/><circle cx="32" cy="32" r="6" fill="#fcaf17"/></svg>Finora</b><button class="conta-b" id="b-conta">'+(USER?'Minha conta':'Entrar')+'</button></div><p class="ola">Olá! Vamos treinar para a prova CPA?</p><form class="busca" id="f-b" role="search"><input id="q" type="search" placeholder="Buscar tema (ex.: Pix)" aria-label="Buscar tema"><button aria-label="Buscar">'+IC.busca+'</button></form><p class="bmsg" id="bmsg" role="status"></p></div>'+
  '<div class="folha"><div class="grade3"><button class="blo" id="g-sim"><span class="selo">'+(Q.some(function(q){return !q.amostra})?'20 questões':'10 grátis')+'</span>'+IC.sim+'Simulado<small>como na prova</small></button><button class="blo" id="g-conv"><span class="selo v">Novo</span>'+IC.conv+'Conversas<small>atenda um cliente</small></button><button class="blo" id="g-liv">'+IC.liv+'Treino livre<small>10 questões, explicação no fim</small></button></div>'+
- GLOS+'<h2 class="sec">Módulos da prova</h2><div class="mods" tabindex="0" aria-label="Módulos da prova">'+MODS.map(function(m){return'<button class="mod'+(m.on?' on':' off')+'" data-m="'+m.n+'"><span class="mn">'+m.n+'</span><span class="mt">'+esc(m.t)+'</span><span class="md">'+esc(m.d)+'</span><span class="mp">'+esc(m.p)+' da prova · '+(!m.on?'Em preparação':(ACESSO[m.n]?'Liberado':'Grátis: 10 questões e 5 conversas'))+'</span>'+(m.on&&!ACESSO[m.n]?'<span class="mbuy">Desbloquear por '+PRECO[m.n]+'</span>':'')+'</button>'}).join('')+'</div>'+
- (COMBO?'':'<button class="faixa tudo" id="b-tudo"><span class="fx"><b>Desbloquear todos os módulos</b><span>'+PRECO[0]+', pagamento único. Módulo 1 agora; 2, 3 e 4 quando forem lançados.</span></span>'+IC.chev+'</button>')+'<div class="duas"><button class="faixa" id="b-prog"><span class="fx"><b>Progresso</b><span>Acertos por dificuldade</span></span>'+IC.chev+'</button><button class="faixa" id="p-rev"><span class="fx"><b>Revisar erros ('+t.erradas+')</b><span>Refazer as que errou</span></span>'+IC.chev+'</button></div>'+
+ GLOS+'<h2 class="sec">Módulos da prova</h2><p class="intro">Toque em um módulo para estudar. Simulado, treino e conversas usam o módulo escolhido.</p><div class="mods" tabindex="0" aria-label="Módulos da prova">'+MODS.map(function(m){return'<button class="mod'+(m.on?' on':' off')+(m.n===MOD?' atual':'')+'" data-m="'+m.n+'" aria-current="'+(m.n===MOD)+'"><span class="mn">'+m.n+'</span><span class="mt">'+esc(m.t)+'</span><span class="md">'+esc(m.d)+'</span><span class="mp">'+esc(m.p)+' da prova · '+(!m.on?'Em preparação':(ACESSO[m.n]?'Liberado':'Grátis: 10 questões e 5 conversas'))+(m.n===MOD?' · Estudando agora':'')+'</span>'+(m.on&&!ACESSO[m.n]?'<span class="mbuy">Desbloquear por '+PRECO[m.n]+'</span>':'')+'</button>'}).join('')+'</div>'+
+ (COMBO?'':'<button class="faixa tudo" id="b-tudo"><span class="fx"><b>Desbloquear todos os módulos</b><span>'+PRECO[0]+' em pagamento único, em vez de R$ 39,60 comprando separado.</span></span>'+IC.chev+'</button>')+'<button class="faixa plano-f" id="b-plano"><span class="fx"><b>Plano de estudo</b><span>'+(hist._plano?'Dia '+(Math.min(hist._plano.n,Math.max(0,diasEntre(hist._plano.ini,hojeStr()))+1))+' de '+hist._plano.n+': veja o de hoje':'Roteiro de 7, 14 ou 30 dias até a prova, 15 minutos por dia')+'</span></span>'+IC.chev+'</button>'+'<div class="duas"><button class="faixa" id="b-prog"><span class="fx"><b>Progresso</b><span>Acertos por dificuldade</span></span>'+IC.chev+'</button><button class="faixa" id="p-rev"><span class="fx"><b>Revisar erros ('+t.erradas+')</b><span>Refazer as que errou</span></span>'+IC.chev+'</button></div>'+
  '<h2 class="sec">Continue de onde parou</h2>'+cont+
  '<h2 class="sec">Dicas para a prova</h2><div class="dicas" tabindex="0" aria-label="Dicas">'+DICAS.map(function(d){return'<div class="dica '+d[2]+'"><small>'+d[0]+'</small><p>'+d[1]+'</p></div>'}).join('')+'</div>'+
- '<p class="aviso">Finora é material de treino original, em validação. Não reproduz questões oficiais, não garante aprovação e não é um produto oficial da ANBIMA. '+(USER?'Seu progresso fica salvo na sua conta.</p>':'Sem conta, seu progresso fica só neste navegador.</p><button class="btn sec peq" id="b-salvar">Entrar para salvar meu progresso</button>')+'</div>';
+ '<p class="aviso">Finora é material de treino original: cada regra foi conferida nas normas oficiais (<a href="como-conferimos.html">como conferimos</a>). Não reproduz questões da prova, não garante aprovação e não é um produto oficial da ANBIMA. '+(USER?'Seu progresso fica salvo na sua conta.</p>':'Sem conta, seu progresso fica só neste navegador.</p><button class="btn sec peq" id="b-salvar">Entrar para salvar meu progresso</button>')+'</div>';
  document.getElementById('f-b').onsubmit=function(e){e.preventDefault();buscar(document.getElementById('q').value)};
+ document.getElementById('b-plano').onclick=function(){aba='plano';tela()};
  document.getElementById('g-sim').onclick=novoSim;
  document.getElementById('g-conv').onclick=function(){aba='conv';tela()};
  document.getElementById('g-liv').onclick=function(){aba='treino';tela()};
@@ -627,48 +642,95 @@ function inicio(){
  document.getElementById('b-conta').onclick=function(){aba='conta';tela()};
  var bs=document.getElementById('b-salvar');if(bs)bs.onclick=function(){aba='conta';tela()};
  var bt=document.getElementById('b-tudo');if(bt)bt.onclick=function(){comprar(0)};
- Array.prototype.forEach.call(document.querySelectorAll('.mod'),function(b){b.onclick=function(){var mn=+b.getAttribute('data-m');if(b.classList.contains('off')){toast('O Módulo '+mn+' está em preparação.')}else if(!ACESSO[mn]){comprar(mn)}else{aba='treino';tela()}}});
+ Array.prototype.forEach.call(document.querySelectorAll('.mod'),function(b){b.onclick=function(){var mn=+b.getAttribute('data-m');if(b.classList.contains('off')){toast('O Módulo '+mn+' está em preparação.')}else{setMod(mn);aba='treino';tela()}}});
  Array.prototype.forEach.call(document.querySelectorAll('.cont'),function(b){b.onclick=function(){var c=b.getAttribute('data-c');
   if(c==='simulado'||c==='livre')return retomar(c);
   if(c==='conv')return retomaConv();
-  if(c==='ult'){var d=DG.filter(function(x){return x.id===ult.id})[0];if(d)return iniciaConv(d)}
+  if(c==='ult'){var d=DGALL.filter(function(x){return x.id===ult.id})[0];if(d)return iniciaConv(d)}
   novoSim()}});
 }
 function novoSim(){var pagas=Q.filter(function(q){return !q.amostra});if(!pagas.length)return comecar(prioriza(Q,10),'simulado','Simulado grátis de 10 questões','sim');comecar(prioriza(pagas,20),'simulado','Simulado de 20 questões','sim')}
+var PESO={1:10,2:20,3:15,4:5};
+function liberados(){return[1,2,3,4].filter(function(m){return ACESSO[m]})}
+function simGeral(plano){var mods=liberados();if(mods.length<4){comprarGeral();return}
+ var fila=[];mods.forEach(function(m){fila=fila.concat(prioriza(QALL.filter(function(q){return q.m===m&&!q.amostra}),PESO[m]))});
+ comecar(emb(fila),'simulado','Simulado geral de 50 questões','sim',false,plano)}
+function comprarGeral(){confirma('O simulado geral usa questões dos 4 módulos, com o peso de cada um na prova. Ele faz parte do pacote com os 4 módulos.','Ver o pacote',function(){comprar(0)},'Agora não')}
+function hojeStr(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function diasEntre(a,b){return Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5)}
+function montaPlano(n){
+ var fim=n>=14?2:1,rev=n>=14?Math.floor(n/7):0,est=n-fim-rev,dias=[],cota={},soma=0;
+ [1,2,3,4].forEach(function(m){cota[m]=Math.max(1,Math.round(est*({1:20,2:40,3:30,4:10})[m]/100));soma+=cota[m]});
+ while(soma>est){var mx=[2,3,1,4].filter(function(m){return cota[m]>1}).sort(function(a,b){return cota[b]-cota[a]})[0];cota[mx]--;soma--}
+ while(soma<est){cota[2]++;soma++}
+ [1,2,3,4].forEach(function(m){for(var i=0;i<cota[m];i++)dias.push({t:'est',m:m})});
+ for(var r=1;r<=rev;r++)dias.splice(Math.min(dias.length,r*7-1),0,{t:'rev'});
+ for(var f=0;f<fim;f++)dias.push({t:'sim'});
+ return dias}
+function rotDia(d){return d.t==='est'?'Módulo '+d.m+': 10 questões e 1 conversa':(d.t==='rev'?'Revisão: refazer as questões que você errou':'Simulado de até 50 questões')}
+function plano(){
+ var pl=hist._plano,h='<div class="folha"><button class="volta-link" id="pl-volta">'+IC.volta+'Voltar</button>'+cab('Plano de estudo','Um pouco por dia, no seu ritmo');
+ if(!pl){
+  h+='<section class="painel"><h3>Quanto tempo falta para a sua prova?</h3><p>Montamos um roteiro diário de cerca de 15 minutos, com mais dias para os módulos que pesam mais na prova (Módulo 2: 40%; Módulo 3: 30%; Módulo 1: 20%; Módulo 4: 10%).</p><div class="linha">'+[7,14,30].map(function(n){return'<button class="btn'+(n===14?'':' sec')+'" data-pl="'+n+'">'+n+' dias</button>'}).join('')+'</div></section>';
+  h+='<p class="aviso">O plano usa os módulos que você tem liberados. Na versão grátis, cada dia usa as questões grátis do módulo.</p></div>';
+  APP.innerHTML=h;Array.prototype.forEach.call(document.querySelectorAll('[data-pl]'),function(b){b.onclick=function(){hist._plano={ini:hojeStr(),n:+b.getAttribute('data-pl'),feitos:{}};gravar();plano()}});
+  document.getElementById('pl-volta').onclick=function(){aba='inicio';tela()};window.scrollTo(0,0);foco();tituloPag('Plano de estudo');return}
+ var dias=montaPlano(pl.n),hoje=Math.min(pl.n-1,Math.max(0,diasEntre(pl.ini,hojeStr()))),feitos=pl.feitos||{},nf=Object.keys(feitos).length;
+ var d=dias[hoje];
+ h+='<section class="painel"><p class="sub" style="margin:0">Dia '+(hoje+1)+' de '+pl.n+' · '+nf+(nf===1?' dia feito':' dias feitos')+'</p><h3>Hoje: '+esc(rotDia(d))+'</h3>'+(feitos[hoje]?'<p>Feito. Se quiser, faça de novo ou uma conversa extra.</p>':'<p>Cerca de 15 minutos. As explicações aparecem no fim.</p>')+'<div class="linha"><button class="btn" id="pl-hoje">'+(feitos[hoje]?'Fazer de novo':'Começar o de hoje')+'</button>'+(d.t==='est'?'<button class="btn sec" id="pl-conv">Fazer a conversa</button>':'')+'</div></section>';
+ h+='<section class="painel"><h3>Roteiro</h3><ol class="plano-l">'+dias.map(function(x,i){return'<li class="'+(feitos[i]?'feito':'')+(i===hoje?' hoje':'')+'"><span class="pd">Dia '+(i+1)+'</span><span class="pt">'+esc(rotDia(x))+'</span>'+(feitos[i]?'<span class="st ok">'+IC.chk+'Feito</span>':'')+'</li>'}).join('')+'</ol></section>';
+ h+='<section class="painel"><h3>Mudar o plano</h3><p>Começa um roteiro novo a partir de hoje. Seu histórico de questões continua.</p><button class="btn sec peq" id="pl-novo">Escolher outro prazo</button></section></div>';
+ APP.innerHTML=h;
+ document.getElementById('pl-volta').onclick=function(){aba='inicio';tela()};
+ document.getElementById('pl-hoje').onclick=function(){fazDia(d,hoje)};
+ var pc=document.getElementById('pl-conv');if(pc)pc.onclick=function(){setMod(d.m);aba='conv';tela()};
+ document.getElementById('pl-novo').onclick=function(){confirma('Começar um plano novo apaga o roteiro atual. Seu histórico de questões continua.','Escolher outro prazo',function(){delete hist._plano;gravar();plano()})};
+ window.scrollTo(0,0);foco();tituloPag('Plano de estudo');
+}
+function fazDia(d,i){
+ if(d.t==='est'){setMod(d.m);comecar(prioriza(Q),'livre','Plano, dia '+(i+1)+': Módulo '+d.m,'liv',false,i);return}
+ if(d.t==='rev'){var f=QALL.filter(function(q){return hist[q.id]&&hist[q.id].u===false});if(!f.length){toast('Nenhum erro para revisar. Hoje vão 10 questões do Módulo 2, o que mais pesa.');setMod(2);comecar(prioriza(Q),'livre','Plano, dia '+(i+1)+': revisão','liv',false,i);return}comecar(emb(f),'livre','Plano, dia '+(i+1)+': revisão','liv',false,i);return}
+ if(liberados().length===4){simGeral(i);return}
+ var pool=QALL.filter(function(q){return q.amostra||ACESSO[q.m]});comecar(prioriza(pool,Math.min(50,pool.length)),'simulado','Plano, dia '+(i+1)+': simulado','sim',false,i)
+}
 function revisar(){var f=Q.filter(function(q){return hist[q.id]&&hist[q.id].u===false});if(!f.length){toast('Nenhum erro para revisar ainda.');return}comecar(emb(f),'livre','Revisão de erros','liv')}
-function buscar(t0){var t=norm((t0||'').trim()),bm=document.getElementById('bmsg');if(!t){bm.textContent='Digite um tema, como Pix ou FGC.';return}if(t.length<2){bm.textContent='Digite pelo menos 2 letras.';return}var f=Q.filter(function(q){return norm(q.c+' '+q.e+' '+q.x+' '+q.a.A+' '+q.a.B+' '+q.a.C+' '+q.a.D).indexOf(t)>-1});if(!f.length){bm.textContent='Nenhuma questão com "'+t0.trim()+'". Tente outra palavra.';return}comecar(prioriza(f),'livre','Tema: '+t0.trim()+(f.length>10?' ('+f.length+' questões)':''),'liv')}
+function buscar(t0){var t=norm((t0||'').trim()),bm=document.getElementById('bmsg');if(!t){bm.textContent='Digite um tema, como Pix ou FGC.';return}if(t.length<2){bm.textContent='Digite pelo menos 2 letras.';return}var f=QALL.filter(function(q){return norm(q.c+' '+q.e+' '+q.x+' '+q.a.A+' '+q.a.B+' '+q.a.C+' '+q.a.D).indexOf(t)>-1});if(!f.length){bm.textContent='Nenhuma questão com "'+t0.trim()+'". Tente outra palavra.';return}comecar(prioriza(f),'livre','Tema: '+t0.trim()+(f.length>10?' ('+f.length+' questões)':''),'liv')}
 function treino(){
  var pago=Q.some(function(q){return !q.amostra});
- APP.innerHTML=cab('Treinar','Escolha como estudar agora')+'<div class="folha">'+
+ APP.innerHTML=cab('Treinar',MODS[MOD-1].t)+'<div class="folha">'+modSel()+(ACESSO[MOD]?'':'<section class="painel oferta mini"><p>Versão grátis do Módulo '+MOD+': 10 questões e 5 conversas.</p><button class="btn am peq" id="tr-buy">Desbloquear por '+PRECO[MOD]+'</button></section>')+
  '<section class="painel"><h3>'+(pago?'Simulado de 20 questões':'Simulado grátis de 10 questões')+'</h3><p>Como na prova: sem explicação durante. No fim, você vê a nota e o porquê de cada resposta. Para passar na prova são 70%.</p><button class="btn" id="b-sim">Começar simulado</button></section>'+
+ '<section class="painel"><h3>Simulado geral de 50 questões</h3><p>Os 4 módulos juntos, com o peso de cada um na prova: 10 do Módulo 1, 20 do Módulo 2, 15 do Módulo 3 e 5 do Módulo 4.'+(liberados().length===4?'':' Faz parte do pacote com os 4 módulos.')+'</p><button class="btn'+(liberados().length===4?'':' sec')+'" id="b-geral">'+(liberados().length===4?'Começar simulado geral':'Ver o pacote')+'</button></section>'+
+ '<button class="faixa" id="tr-plano"><span class="fx"><b>Plano de estudo</b><span>Roteiro diário até a prova</span></span>'+IC.chev+'</button>'+
  '<section class="painel"><h3>Treino livre</h3><p>10 questões no seu ritmo, filtradas por dificuldade. As explicações aparecem no fim.</p><div class="linha"><label for="dif">Dificuldade</label><select id="dif"><option>Todas</option><option>Fácil</option><option>Médio</option><option>Difícil</option></select><button class="btn" id="b-livre">Começar treino</button></div></section>'+
  '<section class="painel"><h3>Revisar erros</h3><p>Refaça as questões que você errou e ainda não acertou.</p><button class="btn sec" id="b-rev">Refazer as que errei</button></section></div>';
  document.getElementById('b-livre').onclick=function(){var d=document.getElementById('dif').value;comecar(prioriza(Q.filter(function(q){return d==='Todas'||q.d===d})),'livre','Treino livre','liv')};
  document.getElementById('b-sim').onclick=novoSim;
+ document.getElementById('b-geral').onclick=function(){simGeral()};document.getElementById('tr-plano').onclick=function(){aba='plano';tela()};
  document.getElementById('b-rev').onclick=revisar;
+ ligaModSel();var tb=document.getElementById('tr-buy');if(tb)tb.onclick=function(){comprar(MOD)};
 }
 function progresso(){
  var t=totais(),pc=t.vistas?Math.round(t.certas/t.vistas*100):0,por={};
  Q.forEach(function(q){var h=hist[q.id];if(!h)return;por[q.d]=por[q.d]||{c:0,n:0};por[q.d].n++;if(h.u)por[q.d].c++});
- var h=cab('Progresso',USER?'Salvo na sua conta':'Salvo só neste navegador')+'<div class="folha"><div class="stat"><div><b>'+t.vistas+'</b>questões vistas</div><div><b>'+pc+'%</b>de acerto</div><div><b>'+t.erradas+'</b>para revisar</div></div><section class="painel"><h3>Acerto por dificuldade</h3><p>Com base na última resposta de cada questão.</p>';
+ var h=cab('Progresso',USER?'Salvo na sua conta':'Salvo só neste navegador')+'<div class="folha">'+modSel()+'<div class="stat"><div><b>'+t.vistas+'</b>questões vistas</div><div><b>'+pc+'%</b>de acerto</div><div><b>'+t.erradas+'</b>para revisar</div></div><section class="painel"><h3>Acerto por dificuldade</h3><p>Com base na última resposta de cada questão.</p>';
  ['Fácil','Médio','Difícil'].forEach(function(d){var x=por[d]||{c:0,n:0},p=x.n?Math.round(x.c/x.n*100):0;h+='<div class="lin-d"><span>'+d+'</span><span>'+(x.n?p+'% ('+x.c+' de '+x.n+')':'Sem dados ainda')+'</span></div><div class="bar-d"><i style="width:'+p+'%"></i></div>'});
  h+='</section>'+((hist._corr||0)>0?'<section class="painel"><h3>Erros corrigidos</h3><p style="margin:0">Você já transformou <b>'+hist._corr+'</b> '+(hist._corr===1?'erro em acerto':'erros em acertos')+'. É assim que a nota sobe.</p></section>':'')+'<section class="painel"><h3>Conversas com clientes</h3>';
  DG.forEach(function(d){var m=hist['conv:'+d.id];h+='<div class="lin-d"><span>'+esc(d.titulo)+'</span><span class="sub">'+(m?m.pts+' de '+m.max+' pontos':'Ainda não feita')+'</span></div>'});
  h+='</section><section class="painel"><h3>Zerar histórico</h3><p>Apaga suas respostas e pontuações neste navegador.</p><button class="btn perigo peq" id="zera">Zerar histórico</button></section></div>';APP.innerHTML=h;
- document.getElementById('zera').onclick=function(){confirma('Zerar o histórico apaga suas respostas e pontuações. Não dá para desfazer.','Zerar histórico',function(){hist={};try{localStorage.removeItem(CHAVE)}catch(e){}sincroniza();toast('Histórico apagado.');tela()})};
+ ligaModSel();document.getElementById('zera').onclick=function(){confirma('Zerar o histórico apaga suas respostas e pontuações. Não dá para desfazer.','Zerar histórico',function(){hist={};try{localStorage.removeItem(CHAVE)}catch(e){}sincroniza();toast('Histórico apagado.');tela()})};
 }
 function salvarSessao(){if(!ES.fila)return;hist._ses=hist._ses||{};hist._ses[ES.modo]={ids:ES.fila.map(function(q){return q.id}),i:ES.i,rs:ES.resps,modo:ES.modo,rot:ES.rot,ic:ES.ic,pool:ES.pool?ES.pool.map(function(q){return q.id}):undefined};gravar()}
-function comecar(fila,modo,rotulo,ic,forca){
+function comecar(fila,modo,rotulo,ic,forca,plano){
  if(!fila.length){tela();return}
- if(!forca&&hist._ses&&hist._ses[modo]){confirma('Você tem '+(modo==='simulado'?'um simulado':'um treino')+' em andamento. Começar outro apaga o anterior.','Começar outro',function(){comecar(fila,modo,rotulo,ic,true)});return}
+ if(!forca&&hist._ses&&hist._ses[modo]){confirma('Você tem '+(modo==='simulado'?'um simulado':'um treino')+' em andamento. Começar outro apaga o anterior.','Começar outro',function(){comecar(fila,modo,rotulo,ic,true,plano)});return}
  var pool=fila;if(modo==='livre')fila=fila.slice(0,10);
- ES={fila:fila,i:0,resps:fila.map(function(){return null}),modo:modo,rot:rotulo,ic:ic,pool:pool,ant:{},cc:{}};
+ ES={fila:fila,i:0,resps:fila.map(function(){return null}),modo:modo,rot:rotulo,ic:ic,pool:pool,ant:{},cc:{},plano:plano==null?null:plano};
  entra();mostrar();
 }
 function entra(){TABS.style.display='none';EMS=true;try{history.pushState({s:1},'')}catch(e){}}
 window.addEventListener('popstate',function(){if(EMS){aba='inicio';tela()}});
 function retomar(m){
- var x=hist._ses&&hist._ses[m],mapa={};Q.forEach(function(q){mapa[q.id]=q});
+ var x=hist._ses&&hist._ses[m],mapa={};QALL.forEach(function(q){mapa[q.id]=q});
  if(!x){tela();return}
  var fila=x.ids.map(function(id){return mapa[id]}).filter(Boolean);
  if(!fila.length||fila.length!==x.ids.length||x.i>=fila.length||!Array.isArray(x.rs)){delete hist._ses[m];gravar();toast('Não foi possível retomar. Comece de novo.');tela();return}
@@ -676,7 +738,7 @@ function retomar(m){
  ES={fila:fila,i:x.i,resps:x.rs.map(function(r){return 'ABCD'.indexOf(r)>-1&&r?r:null}),modo:x.modo,rot:x.rot,ic:x.ic,pool:pool,ant:{},cc:{}};
  entra();mostrar();
 }
-function retomaConv(){var c=hist._conv,d=c&&DG.filter(function(x){return x.id===c.id})[0];if(!d||c.i>=d.passos.length){delete hist._conv;gravar();tela();return}CV={d:d,i:c.i,pts:c.pts,log:c.log,hist:c.hist};entra();passoConv()}
+function retomaConv(){var c=hist._conv,d=c&&DGALL.filter(function(x){return x.id===c.id})[0];if(!d||c.i>=d.passos.length){delete hist._conv;gravar();tela();return}CV={d:d,i:c.i,pts:c.pts,log:c.log,hist:c.hist};entra();passoConv()}
 function sair(conv){
  var b=document.getElementById('sair');if(!b||document.getElementById('conf'))return;
  var d=document.createElement('div');d.className='conf';d.id='conf';d.setAttribute('role','alertdialog');
@@ -754,6 +816,7 @@ function fim(){
   fim2();
  },function(){ES.corrigindo=false;toast('Sem conexão. Tente de novo.');resumo()});
 }
+function fonteHtml(f){if(!f||!f.length)return'';return'<p class="fonte">Base oficial: '+f.map(esc).join('; ')+'. Conferido em dez/2026. <a href="como-conferimos.html" target="_blank" rel="noopener">Como conferimos</a></p>'}
 function fim2(){
  var n=ES.fila.length,ac=0,lista='';
  ES.fila.forEach(function(q,i){
@@ -764,31 +827,32 @@ function fim2(){
   lista+='<div class="rq '+(ok?'rok':(L?'rno':'rvz'))+'"><div class="rq-t"><b>Questão '+(i+1)+'</b>'+st+'</div><p class="rq-c">'+esc(aspas(q.c))+'</p><p class="rq-e">'+esc(aspas(q.e))+'</p>'+
    (L?'<p class="rq-l">Você marcou: <b>'+L+')</b> '+esc(q.a[L])+'</p>':'')+
    (ok?'':'<p class="rq-l">Resposta correta: <b>'+q.r+')</b> '+esc(q.a[q.r])+'</p>'+(L&&q.w&&q.w[L]?'<p class="rq-p">'+esc(q.w[L])+'</p>':''))+
-   '<details class="outras"><summary>Ver explicação</summary><p>'+esc(q.x)+'</p></details></div>';
+   '<details class="outras"><summary>Ver explicação</summary><p>'+esc(q.x)+'</p>'+fonteHtml(q.f)+'</details></div>';
  });
+ if(ES.plano!=null){var pl=hist._plano;if(pl){pl.feitos=pl.feitos||{};pl.feitos[ES.plano]=1}ES.plano=null}
  if(hist._ses)delete hist._ses[ES.modo];gravar();EMS=false;
  var pc=Math.round(ac/n*100),passou=pc>=70,falt=Math.max(0,Math.ceil(n*0.7)-ac);
  var msg=passou?'Acima dos 70% exigidos na prova. Continue praticando para manter o ritmo.':'Para passar na prova são 70%: faltaram '+falt+(falt===1?' acerto':' acertos')+'. É normal no começo: veja as explicações abaixo e tente de novo.';
  var oferta='';
- if(!ACESSO[1]&&tq(1)>Q.length){oferta='<section class="painel oferta"><h3>Continue no Módulo 1 completo</h3><ul class="inclui"><li>'+IC.chk+'Mais '+(tq(1)-Q.length)+' questões com o porquê de cada alternativa</li><li>'+IC.chk+'Simulado de 20 questões e revisão de erros</li><li>'+IC.chk+'Todas as '+td(1)+' conversas e o placar</li></ul><div class="linha"><button class="btn am" id="of-buy">Desbloquear por '+PRECO[1]+'</button>'+(USER?'':'<button class="btn sec" id="of-salvar">Entrar para salvar meu progresso</button>')+'</div></section>'}
+ if(!ACESSO[MOD]&&tq(MOD)>Q.length){oferta='<section class="painel oferta"><h3>Continue no Módulo '+MOD+' completo</h3><ul class="inclui"><li>'+IC.chk+'Mais '+(tq(MOD)-Q.length)+' questões com o porquê de cada alternativa</li><li>'+IC.chk+'Simulado de 20 questões e revisão de erros</li><li>'+IC.chk+'Todas as '+td(MOD)+' conversas e o placar</li></ul><div class="linha"><button class="btn am" id="of-buy">Desbloquear por '+PRECO[MOD]+'</button>'+(USER?'':'<button class="btn sec" id="of-salvar">Entrar para salvar meu progresso</button>')+'</div></section>'}
  var h='<div class="folha cheia"><h2 class="sec">Resultado</h2><div class="painel res"><div class="nota '+(passou?'ok':'')+'">'+ac+' de '+n+'</div><p>'+pc+'% de acerto. '+msg+'</p>'+(ac<n?'<div class="linha"><button class="btn" id="rev-e">Refazer as que errei</button><button class="btn sec" id="so-e">Mostrar só as erradas</button></div>':'')+'</div>'+oferta+
  '<h3 class="sec sec-p">Suas respostas</h3>'+lista+
  '<div class="linha"><button class="btn sec" id="home">Voltar ao início</button>'+(ES.modo==='livre'?'<button class="btn" id="mais">Mais 10 questões</button>':'')+'</div></div>';
  APP.innerHTML=h;document.getElementById('home').onclick=function(){aba='inicio';tela()};var mb=document.getElementById('mais');
  if(mb)mb.onclick=function(){var usados={};ES.fila.forEach(function(q){usados[q.id]=1});var rest=(ES.pool||Q).filter(function(q){return !usados[q.id]});if(!rest.length)rest=ES.pool||Q;comecar(prioriza(rest),'livre',ES.rot,ES.ic)};
  var re=document.getElementById('rev-e');if(re)re.onclick=revisar;
- var ob=document.getElementById('of-buy');if(ob)ob.onclick=function(){comprar(1)};
+ var ob=document.getElementById('of-buy');if(ob)ob.onclick=function(){comprar(MOD)};
  var os=document.getElementById('of-salvar');if(os)os.onclick=function(){aba='conta';tela()};
  var se=document.getElementById('so-e');if(se)se.onclick=function(){var oc=se.getAttribute('data-o')!=='1';se.setAttribute('data-o',oc?'1':'0');se.textContent=oc?'Mostrar todas':'Mostrar só as erradas';Array.prototype.forEach.call(document.querySelectorAll('.rq.rok'),function(e){e.classList.toggle('oculta',oc)})};
  window.scrollTo(0,0);foco();tituloPag('Resultado');aviso('Resultado: '+ac+' de '+n);
 }
 function listaConv(){
- var h=cab('Conversas','Escolha a melhor resposta para cada fala do cliente')+'<div class="folha"><p class="intro">Vale a ordem do bom atendimento: entender o cliente antes de oferecer.</p><div class="lista">';
+ var h=cab('Conversas','Escolha a melhor resposta para cada fala do cliente')+'<div class="folha">'+modSel()+'<p class="intro">Vale a ordem do bom atendimento: entender o cliente antes de oferecer.</p><div class="lista">';
  DG.forEach(function(d,i){var m=hist['conv:'+d.id];h+='<button class="row-conv" data-i="'+i+'"><span class="fx"><b>'+esc(d.titulo)+'</b><span>'+(m?'Última pontuação: '+m.pts+' de '+m.max:'Ainda não feita')+'</span></span>'+IC.chev+'</button>'});
  h+='</div>';
- if(!ACESSO[1]&&td(1)>DG.length)h+='<section class="painel oferta"><h3>No Módulo 1 completo</h3><ul class="inclui"><li>'+IC.chk+'Mais '+(td(1)-DG.length)+(td(1)-DG.length===1?' conversa':' conversas')+' de atendimento</li><li>'+IC.chk+'Mais '+(tq(1)-Q.length)+' questões com explicação</li><li>'+IC.chk+'Simulado de 20 questões e placar</li></ul><button class="btn am" id="cv-buy">Desbloquear por '+PRECO[1]+'</button></section>';
- APP.innerHTML=h+'</div>';var cb=document.getElementById('cv-buy');if(cb)cb.onclick=function(){comprar(1)};
- Array.prototype.forEach.call(document.querySelectorAll('button[data-i]'),function(b){b.onclick=function(){iniciaConv(DG[+b.getAttribute('data-i')])}});
+ if(!ACESSO[MOD]&&td(MOD)>DG.length)h+='<section class="painel oferta"><h3>No Módulo '+MOD+' completo</h3><ul class="inclui"><li>'+IC.chk+'Mais '+(td(MOD)-DG.length)+(td(MOD)-DG.length===1?' conversa':' conversas')+' de atendimento</li><li>'+IC.chk+'Mais '+(tq(MOD)-Q.length)+' questões com explicação</li><li>'+IC.chk+'Simulado de 20 questões e placar</li></ul><button class="btn am" id="cv-buy">Desbloquear por '+PRECO[MOD]+'</button></section>';
+ APP.innerHTML=h+'</div>';var cb=document.getElementById('cv-buy');if(cb)cb.onclick=function(){comprar(MOD)};
+ Array.prototype.forEach.call(document.querySelectorAll('button[data-i]'),function(b){b.onclick=function(){iniciaConv(DG[+b.getAttribute('data-i')])}});ligaModSel();
 }
 function iniciaConv(d){CV={d:d,i:0,pts:0,log:[],hist:[d.abertura]};hist._ultimo={tipo:'Conversa',rotulo:d.titulo,ic:'conv',id:d.id};salvaConv();entra();passoConv()}
 function salvaConv(){hist._conv={id:CV.d.id,i:CV.i,pts:CV.pts,log:CV.log,hist:CV.hist};gravar()}
@@ -815,6 +879,7 @@ function fimConv(){
  var h='<div class="folha cheia"><h2 class="sec">Atendimento concluído</h2><div class="painel"><div class="nota">'+CV.pts+' de '+max+'<small> pontos</small></div><p>'+(CV.pts>=max*0.7?'Bom atendimento: você respeitou a ordem e as informações estavam corretas.':'Você está no caminho. Veja abaixo onde dava para melhorar e tente de novo: atender bem se aprende com a prática.')+'</p></div>';
  var rev=CV.log.filter(function(l){return l.p<2});
  if(rev.length){h+='<div class="painel"><h3>Para rever</h3>';rev.forEach(function(l){h+='<div class="erro-item">Você respondeu: <b>'+esc(aspas(l.t))+'</b><br>Melhor resposta: '+esc(aspas(l.ideal))+'<br><span class="sub">'+esc(l.fb)+'</span></div>'});h+='</div>'}
+ if(d.fontes&&d.fontes.length)h+=fonteHtml(d.fontes);
  h+='<div class="linha"><button class="btn" id="outra">Atender outro cliente</button><button class="btn sec" id="home">Voltar ao início</button></div></div>';
  APP.innerHTML=h;document.getElementById('outra').onclick=function(){aba='conv';tela()};document.getElementById('home').onclick=function(){aba='inicio';tela()};window.scrollTo(0,0);
 }
@@ -824,11 +889,11 @@ var MODN={0:'Todos os módulos',1:'Módulo 1',2:'Módulo 2',3:'Módulo 3',4:'Mó
 function cab(t,s){return'<div class="topo-verde"><h1>'+esc(t)+'</h1>'+(s?'<p class="sub">'+esc(s)+'</p>':'')+'</div>'}
 var PEND=null;
 function comprar(p){
- var itens=p===0?['Módulo 1 completo agora: '+tq(1)+' questões e '+td(1)+' conversas','Módulos 2, 3 e 4 entram no seu acesso quando forem lançados (pré-venda)','Simulado, revisão de erros e placar de cada módulo','Acesso de 12 meses a cada módulo, contados a partir do lançamento dele']:[tq(p)+' questões com o porquê de cada alternativa',td(p)+' conversas de atendimento','Simulado de 20 questões e revisão de erros','Participação no placar','Acesso por 12 meses a partir da compra'];
- var h='<div class="folha"><button class="volta-link" id="cp-volta">'+IC.volta+'Voltar</button>'+cab(MODN[p],p===0?'Os 4 módulos da prova':(MODS[p-1]?MODS[p-1].t:''))+'<section class="painel compra"><p class="preco">'+PRECO[p]+'<small>pagamento único</small></p><ul class="inclui">'+itens.map(function(t){return'<li>'+IC.chk+esc(t)+'</li>'}).join('')+'</ul><p class="sub">Desistiu? Você tem 7 dias após a compra para pedir o dinheiro de volta.</p>';
+ var itens=p===0?['Os 4 módulos da prova: '+(tq(1)+tq(2)+tq(3)+tq(4)).toLocaleString('pt-BR')+' questões e '+(td(1)+td(2)+td(3)+td(4))+' conversas','Simulado geral de 50 questões, com o peso de cada módulo na prova','Plano de estudo de 7, 14 ou 30 dias','Simulado, revisão de erros e placar de cada módulo','Placar geral, só para quem tem os 4 módulos','Acesso por 12 meses a partir da compra']:[tq(p)+' questões com o porquê de cada alternativa',td(p)+' conversas de atendimento','Simulado de 20 questões e revisão de erros','Participação no placar','Acesso por 12 meses a partir da compra'];
+ var h='<div class="folha"><button class="volta-link" id="cp-volta">'+IC.volta+'Voltar</button>'+cab(MODN[p],p===0?'Os 4 módulos da prova':(MODS[p-1]?MODS[p-1].t:''))+'<section class="painel compra"><p class="preco">'+PRECO[p]+'<small>pagamento único</small></p><ul class="inclui">'+itens.map(function(t){return'<li>'+IC.chk+esc(t)+'</li>'}).join('')+'</ul><div class="garantias"><p><b>Pagamento único.</b> Sem assinatura e sem renovação automática.</p><p><b>7 dias para desistir.</b> Peça o dinheiro de volta sem explicar o motivo.</p><p><b>Reprovou na prova?</b> Ganhe mais 12 meses de acesso, sem pagar de novo (<a href="termos.html#garantia" target="_blank" rel="noopener">condições</a>).</p><p><b>Questões conferidas nas normas oficiais.</b> <a href="como-conferimos.html" target="_blank" rel="noopener">Veja como</a>.</p></div><p class="sub">Material de treino. Não é produto oficial da ANBIMA e não garante aprovação.</p>';
  if(!USER){h+='<p>Primeiro, entre com seu e-mail. É por ele que liberamos o acesso.</p><button class="btn" id="cp-entrar">Entrar para desbloquear</button>'}
  else{h+='<p>Pague com o e-mail <b>'+esc(USER.email)+'</b>. É por ele que liberamos o acesso.</p><div class="linha"><button class="btn am" id="cp-ir">Desbloquear por '+PRECO[p]+'</button><button class="btn sec" id="cp-ok">Já paguei: liberar meu acesso</button></div><p class="sub">O pagamento é feito na Kiwify, por Pix ou cartão.</p>'}
- h+='</section>'+(p!==0&&!COMBO?'<button class="faixa tudo" id="cp-tudo"><span class="fx"><b>Prefere todos os módulos?</b><span>'+PRECO[0]+' em vez de R$ 39,60 separados. Módulos 2, 3 e 4 em pré-venda.</span></span>'+IC.chev+'</button>':'')+'</div>';
+ h+='</section>'+(p!==0&&!COMBO?'<button class="faixa tudo" id="cp-tudo"><span class="fx"><b>Prefere todos os módulos?</b><span>'+PRECO[0]+' em vez de R$ 39,60 comprando separado.</span></span>'+IC.chev+'</button>':'')+'</div>';
  TABS.style.display='flex';APP.innerHTML=h;window.scrollTo(0,0);foco();tituloPag('Desbloquear '+MODN[p]);
  var e=document.getElementById('cp-entrar');if(e)e.onclick=function(){PEND=p;aba='conta';tela()};
  var i=document.getElementById('cp-ir');if(i)i.onclick=function(){if(!LINKS[p]){toast('A venda abre em breve.');return}window.open(LINKS[p],'_blank','noopener')};
@@ -842,7 +907,7 @@ function conta(){
   ligaLogin();return}
  var lib=[0,1,2,3,4].filter(function(n){return n===0?COMBO:ACESSO[n]&&!COMBO});
  var h=cab('Sua conta',USER.email)+'<div class="folha"><section class="painel"><h3>Nome no placar</h3><p>Aparece como primeiro nome e inicial do sobrenome (ex.: Ana S.).</p><input id="nm" class="campo" maxlength="60" autocomplete="name" value="'+esc(PERFIL&&PERFIL.nome||'')+'" aria-label="Seu nome"><label class="chk"><input type="checkbox" id="np"'+(!PERFIL||PERFIL.no_placar?' checked':'')+'> Aparecer no placar</label><p class="linha"><button class="btn peq" id="salva-nm">Salvar nome</button></p></section>'+
- '<section class="painel"><h3>Seu acesso</h3>'+([1,2,3,4].filter(function(n){return ACESSO[n]}).length?'<ul class="inclui">'+[1,2,3,4].filter(function(n){return ACESSO[n]}).map(function(n){return'<li>'+IC.chk+'Módulo '+n+': até '+dataBR(ATE[n])+'</li>'}).join('')+'</ul>'+(COMBO?'<p class="sub">Combo: os Módulos 2, 3 e 4 valem por 12 meses a partir do lançamento de cada um.</p>':''):'<p>Versão grátis: 10 questões e '+DG.length+' conversas.</p>')+'<p class="linha"><button class="btn sec peq" id="atualiza">Já paguei: liberar meu acesso</button>'+(COMBO?'':'<button class="btn am peq" id="ct-tudo">Desbloquear todos por '+PRECO[0]+'</button>')+'</p></section>'+
+ '<section class="painel"><h3>Seu acesso</h3>'+([1,2,3,4].filter(function(n){return ACESSO[n]}).length?'<ul class="inclui">'+[1,2,3,4].filter(function(n){return ACESSO[n]}).map(function(n){return'<li>'+IC.chk+'Módulo '+n+': até '+dataBR(ATE[n])+'</li>'}).join('')+'</ul>'+'':'<p>Versão grátis: 10 questões e 5 conversas de cada módulo.</p>')+'<p class="linha"><button class="btn sec peq" id="atualiza">Já paguei: liberar meu acesso</button>'+(COMBO?'':'<button class="btn am peq" id="ct-tudo">Desbloquear todos por '+PRECO[0]+'</button>')+'</p></section>'+
  '<section class="painel"><h3>Ajuda</h3><p>Escreva para <a href="mailto:'+SUP+'">'+SUP+'</a>. Respondemos em '+PRAZO+'.</p><p class="sub">'+linkLegal().replace('e a','·')+'</p></section>'+
  '<section class="painel"><h3>Sair ou excluir</h3><p class="linha"><button class="btn sec peq" id="sair-conta">Sair da conta</button><button class="btn perigo peq" id="excluir">Excluir minha conta</button></p></section></div>';
  APP.innerHTML=h;
@@ -861,7 +926,7 @@ function placar(){
  APP.innerHTML=h;
  Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(b){b.onclick=function(){PM=+b.getAttribute('data-p');placar()}});
  var pl=document.getElementById('pl');
- if(!USER){pl.innerHTML='<section class="painel"><h3>Entre no placar</h3><p>O placar é de quem desbloqueou um módulo. Com o Módulo 1, você compete com quem estuda a mesma matéria.</p><div class="linha"><button class="btn am" id="pl-buy0">Desbloquear por '+PRECO[1]+'</button><button class="btn sec" id="pl-entrar">Já tenho conta</button></div></section>';document.getElementById('pl-entrar').onclick=function(){aba='conta';tela()};document.getElementById('pl-buy0').onclick=function(){comprar(1)};return}
+ if(!USER){pl.innerHTML='<section class="painel"><h3>Entre no placar</h3><p>O placar é de quem desbloqueou um módulo. Com um módulo desbloqueado, você compete com quem estuda a mesma matéria.</p><div class="linha"><button class="btn am" id="pl-buy0">Desbloquear por '+PRECO[MOD]+'</button><button class="btn sec" id="pl-entrar">Já tenho conta</button></div></section>';document.getElementById('pl-entrar').onclick=function(){aba='conta';tela()};document.getElementById('pl-buy0').onclick=function(){comprar(MOD)};return}
  var dentro=PM===0?COMBO:ACESSO[PM];
  var aviso2=!dentro?'<section class="painel"><p>'+(PM===0?'Desbloqueie todos os módulos':'Desbloqueie o '+MODN[PM])+' para participar deste placar.</p><button class="btn am peq" id="pl-buy">Desbloquear por '+PRECO[PM===0?0:PM]+'</button></section>':(!PERFIL||!PERFIL.nome?'<section class="painel"><p>Para aparecer, cadastre seu nome na sua conta.</p><button class="btn peq" id="pl-nome">Cadastrar meu nome</button></section>':'');
  pl.innerHTML='<p class="carregando">Carregando…</p>';
@@ -891,8 +956,8 @@ function boasVindas(){
  TABS.style.display='none';
  var d=DG[0],fala1=d?aspas(d.abertura):'',boa=d?aspas(d.passos[0].o.filter(function(o){return o.p===2})[0].t):'';
  APP.innerHTML='<div class="bv"><div class="bv-txt"><p class="bv-marca"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#1e7a34"/><circle cx="32" cy="32" r="16" fill="none" stroke="#fff" stroke-width="6"/><circle cx="32" cy="32" r="6" fill="#fcaf17"/></svg>Finora</p><h1>Treine para a prova CPA simulando atendimentos reais</h1><ul class="bv-lista"><li>'+IC.chk+'Questões originais no formato da prova, com o porquê de cada alternativa</li><li>'+IC.chk+'Conversas de atendimento: escolha a melhor resposta para o cliente</li><li>'+IC.chk+'Simulado com resultado, revisão de erros e placar</li></ul>'+(d?'<div class="bv-chat" aria-label="Exemplo de conversa"><div class="bolha cli">'+esc(fala1)+'</div><div class="bolha eu">'+esc(boa)+'</div></div>':'')+'</div>'+
- '<div class="bv-card"><h2>Comece agora</h2><button class="btn am bv-gratis" id="b-gratis">Testar grátis</button><p class="bv-nota">10 questões e '+DG.length+' conversas, sem cadastro. Depois, a partir de '+PRECO[1]+', pagamento único, com acesso por 12 meses.</p><div class="bv-ou"><span>ou entre na sua conta</span></div>'+htmlLogin(false)+'</div>'+
- '<section class="bv-faq" aria-labelledby="faq-t"><h2 id="faq-t">Perguntas frequentes</h2><details><summary>O Finora é da ANBIMA?</summary><p>Não. É um material de treino independente, com questões originais. Não reproduz questões da prova e não garante aprovação.</p></details><details><summary>O que vem na versão grátis?</summary><p>10 questões e 5 conversas de atendimento do Módulo 1, com resultado e explicação de cada resposta. Não precisa de cadastro.</p></details><details><summary>Quanto custa e por quanto tempo vale?</summary><p>Cada módulo custa R$ 9,90 e os 4 módulos saem por R$ 34,90, em pagamento único. O acesso vale 12 meses a partir da compra. No combo, os Módulos 2, 3 e 4 valem 12 meses a partir do lançamento de cada um.</p></details><details><summary>E se eu não gostar?</summary><p>Você pode desistir em até 7 dias após a compra e recebe o valor de volta. Basta escrever para finora.prep@gmail.com.</p></details><details><summary>Funciona no celular? Como falo com vocês?</summary><p>Funciona no navegador do celular, tablet e computador, sem instalar nada. Dúvidas: finora.prep@gmail.com. Respondemos em até 3 dias úteis.</p></details></section><p class="aviso bv-aviso">Material de treino original. Não reproduz questões da prova, não garante aprovação e não é um produto oficial da ANBIMA. Ao entrar, você concorda com os '+linkLegal()+'. Contato: <a href="mailto:'+SUP+'">'+SUP+'</a>.</p></div>';
+ '<div class="bv-card"><h2>Comece agora</h2><button class="btn am bv-gratis" id="b-gratis">Testar grátis</button><p class="bv-nota">10 questões e 5 conversas de cada módulo, sem cadastro. Depois, a partir de '+PRECO[1]+', pagamento único, com acesso por 12 meses.</p><div class="bv-ou"><span>ou entre na sua conta</span></div>'+htmlLogin(false)+'</div>'+
+ '<section class="bv-faq" aria-labelledby="faq-t"><h2 id="faq-t">Perguntas frequentes</h2><details><summary>O Finora é da ANBIMA?</summary><p>Não. É um material de treino independente, com questões originais. Não reproduz questões da prova e não garante aprovação.</p></details><details><summary>O que vem na versão grátis?</summary><p>10 questões e 5 conversas de atendimento de cada um dos 4 módulos, com resultado e explicação de cada resposta. Não precisa de cadastro.</p></details><details><summary>Quanto custa e por quanto tempo vale?</summary><p>Cada módulo custa R$ 9,90 e os 4 módulos saem por R$ 34,90, em pagamento único. O acesso vale 12 meses a partir da compra.</p></details><details><summary>E se eu não gostar?</summary><p>Você pode desistir em até 7 dias após a compra e recebe o valor de volta. Basta escrever para finora.prep@gmail.com.</p></details><details><summary>Funciona no celular? Como falo com vocês?</summary><p>Funciona no navegador do celular, tablet e computador, sem instalar nada. Dúvidas: finora.prep@gmail.com. Respondemos em até 3 dias úteis.</p></details></section><p class="aviso bv-aviso">Material de treino original. Não reproduz questões da prova, não garante aprovação e não é um produto oficial da ANBIMA. Ao entrar, você concorda com os '+linkLegal()+'. Contato: <a href="mailto:'+SUP+'">'+SUP+'</a>.</p></div>';
  ligaLogin();
  document.getElementById('b-gratis').onclick=function(){try{localStorage.setItem(GRATIS,'1')}catch(e){}aba='inicio';tela()};
  window.scrollTo(0,0);foco();tituloPag('');aviso('Bem-vindo ao Finora');
@@ -909,20 +974,21 @@ function confirmaPag(n){
  setTimeout(function(){carregar(true,function(){confirmaPag(n+1)})},5000);
 }
 function erroCarga(){TABS.style.display='none';APP.innerHTML='<div class="erro-tela"><h2>Não foi possível carregar o Finora</h2><p>Verifique sua conexão e tente de novo.</p><button class="btn" id="de-novo">Tentar de novo</button></div>';document.getElementById('de-novo').onclick=function(){location.reload()}}
+function todasQuestoes(){var tam=1000,acc=[];function pg(i){return sb.from('questoes').select('id,modulo,dif,nivel,c,e,a,amostra,f').order('id').range(i,i+tam-1).then(function(r){if(r.error)return r;acc=acc.concat(r.data||[]);return(r.data||[]).length===tam?pg(i+tam):{data:acc,error:null}})}return pg(0)}
 function carregar(manter,depois){
  if(!window.supabase){erroCarga();return}
  if(!sb)sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
  APP.innerHTML='<p class="carregando" role="status" style="padding:24px">Carregando…</p>';
  sb.auth.getSession().then(function(r){
   USER=r.data&&r.data.session?r.data.session.user:null;
-  var tarefas=[sb.from('questoes').select('id,modulo,dif,nivel,c,e,a,amostra'),sb.from('dialogos').select('id,modulo,titulo,dados,amostra'),sb.rpc('contagem')];
+  var tarefas=[todasQuestoes(),sb.from('dialogos').select('id,modulo,titulo,dados,amostra'),sb.rpc('contagem')];
   if(USER)tarefas.push(sb.rpc('meus_acessos'),sb.from('perfis').select('nome,no_placar').maybeSingle(),sb.from('progresso').select('dados').maybeSingle());
   return Promise.all(tarefas);
  }).then(function(rs){
   if(rs[0].error||rs[1].error)throw rs[0].error||rs[1].error;
   var ct=rs[2]&&rs[2].data;if(ct&&ct.questoes)TOT={q:ct.questoes,d:ct.dialogos||{}};
-  Q=rs[0].data.map(function(x){return{id:x.id,m:x.modulo,d:x.dif,n:x.nivel,c:x.c,e:x.e,a:x.a,amostra:x.amostra}});
-  DG=rs[1].data.map(function(x){var d=x.dados;d.modulo=x.modulo;d.amostra=x.amostra;return d}).sort(function(a,b){return a.id<b.id?-1:1});
+  QALL=rs[0].data.map(function(x){return{id:x.id,m:x.modulo,d:x.dif,n:x.nivel,c:x.c,e:x.e,a:x.a,amostra:x.amostra,f:x.f||[]}});
+  DGALL=rs[1].data.map(function(x){var d=x.dados;d.modulo=x.modulo;d.amostra=x.amostra;return d}).sort(function(a,b){return a.id<b.id?-1:1});setMod(MOD);
   ACESSO={};ATE={};COMBO=false;PERFIL=null;
   if(USER){(rs[3].data||[]).forEach(function(c){ACESSO[c.modulo]=true;ATE[c.modulo]=c.ate;if(c.combo)COMBO=true});
    PERFIL=rs[4].data||null;
